@@ -24,5 +24,5 @@ ssh -p 10022 <xserver's user>@<xserver's IP address>
 Access homelab from xserver
 
 ```
-ssh -p 2222 <homelab user>@localhost
+ssh -p 2222 <homelab's user>@localhost
 ```
