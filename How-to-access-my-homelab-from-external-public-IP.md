@@ -26,3 +26,31 @@ Access homelab from xserver
 ```
 ssh -p 2222 <homelab's user>@localhost
 ```
+
+## Proxy Jump
+
+In the prvious section, you can run the two command to access homelab from the external environment. It's not good.  
+You can define the host info in `.ssh/config` as shown below.
+
+```
+Host xserver
+  HostName 183.XXX.XX.X
+  Port 10022
+  User togesohei
+  IdentityFile ~/.ssh/id_rsa
+
+Host homelab
+  HostName localhost
+  Port 2222
+  User goto
+  IdentityFile ~/.ssh/id_rsa.xserver
+  ProxyJump xserver
+```
+
+You can access homelab from the external env with the following command.
+
+```
+ssh homelab
+```
+
+* [SSH to remote hosts through a proxy or bastion with ProxyJump](https://www.redhat.com/sysadmin/ssh-proxy-bastion-proxyjump)
