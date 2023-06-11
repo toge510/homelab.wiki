@@ -5,7 +5,7 @@ Can access homelab via xserver from the external public IP.
 
 ```mermaid
 flowchart LR
-    external --> xserver (jump host) --> homelab
+    external --> xserver --> homelab
 ```
 
 To access homelab from the xserver, reverse ssh tunnel needs to be established.
