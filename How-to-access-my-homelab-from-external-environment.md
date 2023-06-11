@@ -1,4 +1,4 @@
-Can access homelab via xserver from the external public IP.
+Can access homelab via xserver from the external environment.
 
 * `homelab`: 192.168.11.2 (private IP address)
 * `xserver`: 183.XXX.XX.X (public IP address)
@@ -18,7 +18,7 @@ Run the following command on homelab
 ssh -p 10022 -f -T -N -C -R 2222:localhost:22 <xserver's user>@<xserver's IP address>
 ```
 
-## Access homelab via xserver from the external public IP
+## Access homelab via xserver from the external environment
 
 Access xserver
 
