@@ -1,0 +1,1 @@
+* `dw`: delete the word under the cursor
