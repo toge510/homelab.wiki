@@ -11,10 +11,10 @@ the end of the file
 
 | Compound Command | Equivalent in Longhand |
 | ------ | ------ |
-|    C    |   c$     |
-|    s    |   cl     |
-|    S    |   ^C     |
-|    I    |   ^i     |
-|    A    |   $a     |
-|    o    |   A<CR>     |
-|    O    |   ko     |
+|    `C`    |   `c$`     |
+|    `s`    |   `cl`     |
+|    `S`    |   `^C`     |
+|    `I`    |   `^i`     |
+|    `A`    |   `$a`     |
+|    `o`    |   `A<CR>`     |
+|    `O`    |   `ko`     |
