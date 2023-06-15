@@ -8,3 +8,13 @@
 * `>G`: increases the indentation from the current line until
 the end of the file
 * `>{motion}`: Shift {motion} lines one 'shiftwidth' rightwards
+
+| Compound Command | Equivalent in Longhand |
+| ------ | ------ |
+|    C    |   c$     |
+|    s    |   cl     |
+|    S    |   ^C     |
+|    I    |   ^i     |
+|    A    |   $a     |
+|    o    |   A<CR>     |
+|    O    |   ko     |
