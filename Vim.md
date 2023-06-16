@@ -18,3 +18,6 @@ the end of the file
 |    `A`    |   `$a`     |
 |    `o`    |   `A<CR>`     |
 |    `O`    |   `ko`     |
+
+* `f{char}`: look ahead for the next occurrence of the specified character and then move the cursor directly to it if a match is found.
+* `;`: repeat the last search that the f command performed.
