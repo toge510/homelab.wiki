@@ -21,3 +21,15 @@ the end of the file
 
 * `f{char}`: look ahead for the next occurrence of the specified character and then move the cursor directly to it if a match is found.
 * `;`: repeat the last search that the f command performed.
+
+Table. Repeatable Actions and How to Reverse Them
+
+| Intent | Act    | Repeat | Reverse|
+| ------ | ------ | ------ | ------ |
+|  Make a change      |   {edit}     |    `.`    |    `u`    |
+|  Scan line for next character     |    `f{char}` / `t{char}`    |    `;`    |   `,`     |
+|  Scan line for previous character      |   `F{char}` / `T{char}`     |   `;`     |    `,`    |
+|  Scan document for next match      |    /pattern `<CR>`    |    `n`    |    `N`    |
+|  Scan document for previous match      |   ?pattern `<CR>`     |   `n`     |    `N`    |
+|  Perform substitution      |    :s/target/replacement    |    `&`    |   `u`     |
+|  Execute a sequence of changes      |    qx{changes}q    |    `@x`    |    `u`    |
