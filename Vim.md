@@ -1,6 +1,7 @@
 ## Normal mode
 
 * `dw`: delete the word under the cursor
+* `cw`: delete to the end of the word and then drops us into Insert mode
 * `.`: repeat the last chang
 * `x`: delete the character under the cursor
 * `u`: undo changes
@@ -33,3 +34,5 @@ Table. Repeatable Actions and How to Reverse Them
 |  Scan document for previous match      |   ?pattern `<CR>`     |   `n`     |    `N`    |
 |  Perform substitution      |    :s/target/replacement    |    `&`    |   `u`     |
 |  Execute a sequence of changes      |    qx{changes}q    |    `@x`    |    `u`    |
+
+* `*`: execute a search for the word under the cursor at that moment 
