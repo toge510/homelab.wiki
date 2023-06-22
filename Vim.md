@@ -4,7 +4,6 @@
 * `cw`: delete to the end of the word and then drops us into Insert mode
 * `.`: repeat the last chang
 * `x`: delete the character under the cursor
-* `u`: undo changes
 * `dd`: delete lines
 * `>G`: increases the indentation from the current line until
 the end of the file
