@@ -36,3 +36,5 @@ Table. Repeatable Actions and How to Reverse Them
 |  Execute a sequence of changes      |    qx{changes}q    |    `@x`    |    `u`    |
 
 * `*`: execute a search for the word under the cursor at that moment 
+* `u`: Undo one change.
+* `CTRL-R`: Redo one change which was undone.
