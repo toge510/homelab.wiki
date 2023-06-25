@@ -1,5 +1,8 @@
 ## Normal mode
 
+* `b`: words backward.
+* `w`: words forward.
+* `e`: Forward to the end of word.
 * `dw`: delete the word under the cursor
 * `cw`: delete to the end of the word and then drops us into Insert mode
 * `.`: repeat the last chang
