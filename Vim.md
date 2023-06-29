@@ -2,6 +2,8 @@
 
 * `b`: words backward.
 * `w`: words forward.
+* `c`: delete text and start insert.
+* `d`: delete text
 * `e`: Forward to the end of word.
 * `daw`: delete a word.
 * `dw`: delete the word under the cursor
@@ -41,3 +43,5 @@ Table. Repeatable Actions and How to Reverse Them
 * `*`: execute a search for the word under the cursor at that moment 
 * `u`: Undo one change.
 * `CTRL-R`: Redo one change which was undone.
+* `CTRL-A`: Add count to the number or alphabetic character at or after the cursor
+* `CTRL-X`: Substract count from the number or alphabetic character at or after the cursor
