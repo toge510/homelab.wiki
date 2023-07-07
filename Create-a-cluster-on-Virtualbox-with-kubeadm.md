@@ -132,6 +132,12 @@ master   Ready    control-plane   69m   v1.27.3
 worker   Ready    <none>          49s   v1.27.3
 ```
 
+### Trouble shootings
+
+* [know issue about dns](https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/#known-issues)
+* [Nameserver limits exceeded with more than three DNS servers in /etc/resolv.conf](https://github.com/canonical/microk8s/issues/3786)
+* [Kubelet detected non-appropriate network interface](https://github.com/toge510/homelab/issues/1)
+
 ### __References__
 
 * [Creating a cluster with kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/)
