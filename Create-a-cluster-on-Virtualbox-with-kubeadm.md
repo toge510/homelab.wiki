@@ -142,3 +142,4 @@ worker   Ready    <none>          49s   v1.27.3
 
 * [Creating a cluster with kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/)
 * [failed to run Kubelet: validate service connection: CRI v1 runtime API is not implemented for endpoint](https://serverfault.com/questions/1118051/failed-to-run-kubelet-validate-service-connection-cri-v1-runtime-api-is-not-im)
+* [Setup Kubernetes Cluster on Ubuntu 22.04/20.04](https://kifarunix.com/setup-kubernetes-cluster-on-ubuntu/)
