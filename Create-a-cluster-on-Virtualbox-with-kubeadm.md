@@ -83,7 +83,7 @@ echo -n "KUBELET_EXTRA_ARGS=\"--node-ip=192.168.11.11\"" | sudo tee /etc/default
 
 ### Initializing your control-plane node (on master node)
 
-Follow [Initializing your control-plane node](Initializing your control-plane node).
+Follow [Initializing your control-plane node](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/#initializing-your-control-plane-node).
 
 ```
 sudo kubeadm init --apiserver-advertise-address=192.168.11.10 --pod-network-cidr=10.244.0.0/16
