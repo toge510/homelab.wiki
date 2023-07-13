@@ -6,6 +6,8 @@
 
 ### Motion
 
+### Action (Operator + Motion)
+
 * `b`: words backward.
 * `w`: words forward.
 * `c`: delete text and start insert.
