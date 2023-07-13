@@ -1,5 +1,11 @@
 ## Normal mode
 
+**Operator + Motion = Action**
+
+### Operator
+
+### Motion
+
 * `b`: words backward.
 * `w`: words forward.
 * `c`: delete text and start insert.
@@ -45,3 +51,14 @@ Table. Repeatable Actions and How to Reverse Them
 * `CTRL-R`: Redo one change which was undone.
 * `CTRL-A`: Add count to the number or alphabetic character at or after the cursor
 * `CTRL-X`: Substract count from the number or alphabetic character at or after the cursor
+* `zz`:  Redraw, line at center of window and put the cursor in the same column.
+
+## Insert mode
+
+## Switching mode
+
+* `<Esc>` = `<C-[>`: Switch to Normal mode
+* `C-o`: Switch to insert Normal mode   
+  (*Insert Normal mode is a special version of Normal mode, which gives us one
+bullet. We can fire off a single command, after which we’ll be returned to
+Insert mode immediately.)
