@@ -60,9 +60,17 @@ nginx-svc2   LoadBalancer   10.105.43.78    192.168.11.241   80:30543/TCP   16m
 
 ### How it works
 
+The deployment of MetalLB on the control-plane creates pods for the following resources:
+
+* MetalLB controller:  
+  The controller pod manages the load-balancer configuration by using one of the IP address pools provided by the user, and distributing the IP addresses from the selected pool to the load-balancer type services.
+* MetalLB speakers:  
+  The speaker pods are deployed with their corresponding listeners and role bindings. Each worker node receives a speaker pod, and one is elected using the memberlist to be responsible for routing the traffic. If the node containing the pod is down, another pod in another node is then elected to take its place.
+
 ### _References_
 
 * [Installation](https://metallb.universe.tf/installation/)
 * [Layer2 Configuration](https://metallb.universe.tf/configuration/)
 * [Network addon compatibility](https://metallb.universe.tf/installation/network-addons/)
 * [A pure software solution: MetalLB](https://github.com/kubernetes/ingress-nginx/blob/main/docs/deploy/baremetal.md#a-pure-software-solution-metallb)
+* [Ingresses and Load Balancers in Kubernetes with MetalLB and nginx-ingress](https://www.adaltas.com/en/2022/09/08/kubernetes-metallb-nginx/)
