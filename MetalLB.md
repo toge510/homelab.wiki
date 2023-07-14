@@ -67,10 +67,31 @@ The deployment of MetalLB on the control-plane creates pods for the following re
 * MetalLB speakers:  
   The speaker pods are deployed with their corresponding listeners and role bindings. Each worker node receives a speaker pod, and one is elected using the memberlist to be responsible for routing the traffic. If the node containing the pod is down, another pod in another node is then elected to take its place.
 
+### Requesting Specific IPs
+
+MetalLB respects the spec.loadBalancerIP parameter, so if you want your service to be set up with a specific address, you can request it by setting that parameter.
+
+```
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx
+  annotations:
+    metallb.universe.tf/loadBalancerIPs: 192.168.1.100
+spec:
+  ports:
+  - port: 80
+    targetPort: 80
+  selector:
+    app: nginx
+  type: LoadBalancer
+```
+
 ### _References_
 
 * [Installation](https://metallb.universe.tf/installation/)
 * [Layer2 Configuration](https://metallb.universe.tf/configuration/)
 * [Network addon compatibility](https://metallb.universe.tf/installation/network-addons/)
+* [Requesting Specific IPs](https://metallb.universe.tf/usage/#requesting-specific-ips)
 * [A pure software solution: MetalLB](https://github.com/kubernetes/ingress-nginx/blob/main/docs/deploy/baremetal.md#a-pure-software-solution-metallb)
 * [Ingresses and Load Balancers in Kubernetes with MetalLB and nginx-ingress](https://www.adaltas.com/en/2022/09/08/kubernetes-metallb-nginx/)
