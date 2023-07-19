@@ -39,10 +39,3 @@ Set Certificates in Keychain Access
 
 <img width="989" alt="image" src="https://github.com/toge510/homelab/assets/38236031/5d25cd22-db0f-4004-a4b8-8e4f7ad1346b">
 
-memo
-
-* [ ] ca証明書内容とserver証明書内容の関係、全く違ってもいいのか
-* [ ] pem,crtなどの形式の違い
-* [ ] apache設定ファイル全般, /etc/内のファイルの意味
-* [ ] opensslコマンド
-
