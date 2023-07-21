@@ -1,33 +1,56 @@
+## Configuring Apache to Use TLS
 
------------------------------------
+Enable `mod_ssl`
 
-
-
-
-* https://stackoverflow.com/questions/13127352/how-to-check-subject-alternative-names-for-a-ssl-tls-certificate
-* verification: https://kaede.jp/2022/07/%E3%80%90openssl%E3%80%91%E8%A8%BC%E6%98%8E%E6%9B%B8%E3%81%AE%E6%A4%9C%E8%A8%BC%E6%96%B9%E6%B3%95/
-
-## apache config
-
-* /etc/apache2/sites-available/default-ssl.conf
-  * SSLCertificateFile    /etc/ssl/newcerts/01.pem	
-  * SSLCertificateKeyFile /etc/ssl/private/server.key
-* /etc/apache2/sites-available/000-default.conf
-  * ServerName server
-* Validate 
 ```
-$ sudo a2enmod ssl
-$ sudo a2enmod headers
-$ sudo a2enconf ssl-params
-$ sudo a2ensite default-ssl
+sudo a2enmod ssl
 ```
 
-* https://www.arubacloud.com/tutorial/how-to-enable-https-protocol-with-apache-2-on-ubuntu-20-04.aspx
+```
+sudo systemctl reload apache2
+```
 
-## Client(macbook)
+Copy `/etc/apache2/sites-available/default-ssl.conf` to `/etc/apache2/sites-available/ssl.conf`,  
 
-Download: /etc/ssl/certs/cacert.pem
 
-Set Certificates in Keychain Access
+Edit `/etc/apache2/sites-available/ssl.conf`.
+
+```
+SSLCertificateFile    /etc/ssl/newcerts/01.pem	
+SSLCertificateKeyFile /etc/ssl/private/server.key
+```
+
+Enable `ssl.conf`
+
+```
+sudo a2ensite default-ssl
+```
+
+Test for configuration errors.
+
+```
+sudo apache2ctl configtest
+```
+
+```
+sudo systemctl reload apache2
+```
+
+Test
+
+```
+ sudo curl https://server.com --cacert /etc/ssl/certs/cacert.pem
+```
+*Need to set `<IP ADDRESS or localhost> server.com` in `/etc/hosts`
+
+If not specify `cacert`, curl will use `/etc/ssl/certs/ca-certificates.crt` as a default. You can check the detailed with `-v` option.
+
+## Access Server on Google chrome browser
+
+Assume that the client side with the browser is macbook.
+
+Download: `/etc/ssl/certs/cacert.pem` on the local of macbook.
+and set the ca certificates in Keychain Access.
 
 <img width="989" alt="image" src="https://github.com/toge510/homelab/assets/38236031/5d25cd22-db0f-4004-a4b8-8e4f7ad1346b">
+
