@@ -192,6 +192,12 @@ iqzksXFN1uTPdByo9XE/tg==
 
 </details>
 
+Install `server.key`.
+
+```
+sudo cp server.key /etc/ssl/private
+```
+
 ## Generating a Certificate Signing Request (CSR)
 
 To create the CSR, run the following command.
