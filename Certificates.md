@@ -280,7 +280,23 @@ MwA=
 
 ## Certification Authority
 
-signing certificates
+Using certificates signed by your own CA, allows the various services using the certificates to easily trust other services using certificates issued from the same CA.
+
+First, create the directories to hold the CA certificate and related files:
+
+```
+sudo mkdir /etc/ssl/{CA,newcerts}
+```
+
+The CA needs a few additional files to operate, one to keep track of the last serial number used by the CA, each certificate must have a unique serial number, and another file to record which certificates have been issued:
+
+```
+sudo sh -c "echo '01' > /etc/ssl/CA/serial"
+sudo touch /etc/ssl/CA/index.txt
+```
+
+
+
 
 ```
 openssl ca -in server.csr -config /etc/ssl/openssl.cnf -extfile v3.ext
