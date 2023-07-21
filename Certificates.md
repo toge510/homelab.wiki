@@ -288,46 +288,405 @@ First, create the directories to hold the CA certificate and related files:
 sudo mkdir /etc/ssl/{CA,newcerts}
 ```
 
-The CA needs a few additional files to operate, one to keep track of the last serial number used by the CA, each certificate must have a unique serial number, and another file to record which certificates have been issued:
+The CA needs a few additional files to operate, one(`serial`) to keep track of the last serial number used by the CA, each certificate must have a unique serial number, and another file(`index.txt`) to record which certificates have been issued:
 
 ```
 sudo sh -c "echo '01' > /etc/ssl/CA/serial"
 sudo touch /etc/ssl/CA/index.txt
 ```
 
-
-
+The third file is a CA configuration file. Though not strictly necessary, it is very convenient when issuing multiple certificates. Edit /etc/ssl/openssl.cnf, and in the _[ CA_default ]_ change:
 
 ```
-openssl ca -in server.csr -config /etc/ssl/openssl.cnf -extfile v3.ext
+dir             = /etc/ssl              # Where everything is kept
+database        = $dir/CA/index.txt     # database index file.
+certificate     = $dir/certs/cacert.pem # The CA certificate
+serial          = $dir/CA/serial        # The current serial number
+private_key     = $dir/private/cakey.pem# The private key
 ```
 
-* https://stackoverflow.com/questions/43665243/invalid-self-signed-ssl-cert-subject-alternative-name-missing/43665244#43665244
-* https://stackoverflow.com/questions/13127352/how-to-check-subject-alternative-names-for-a-ssl-tls-certificate
-* verification: https://kaede.jp/2022/07/%E3%80%90openssl%E3%80%91%E8%A8%BC%E6%98%8E%E6%9B%B8%E3%81%AE%E6%A4%9C%E8%A8%BC%E6%96%B9%E6%B3%95/
+Next, create the root certificate:
 
-## apache config
-
-* /etc/apache2/sites-available/default-ssl.conf
-  * SSLCertificateFile    /etc/ssl/newcerts/01.pem	
-  * SSLCertificateKeyFile /etc/ssl/private/server.key
-* /etc/apache2/sites-available/000-default.conf
-  * ServerName server
-* Validate 
 ```
-$ sudo a2enmod ssl
-$ sudo a2enmod headers
-$ sudo a2enconf ssl-params
-$ sudo a2ensite default-ssl
+openssl req -new -x509 -extensions v3_ca -keyout cakey.pem -out cacert.pem -days 3650
 ```
 
-* https://www.arubacloud.com/tutorial/how-to-enable-https-protocol-with-apache-2-on-ubuntu-20-04.aspx
+* `cakey.pem`: root private key
+* `cacert.pem`: root certificate 
 
-## Client(macbook)
+*policy match,/etc/ssl/openssl.cnf. 
+https://stackoverflow.com/questions/6976127/signing-a-certificate-with-my-ca
 
-Download: /etc/ssl/certs/cacert.pem
+Display the information stored in an root private key and certificate files.
 
-Set Certificates in Keychain Access
+```
+openssl rsa -text -in cakey.pem
+```
 
-<img width="989" alt="image" src="https://github.com/toge510/homelab/assets/38236031/5d25cd22-db0f-4004-a4b8-8e4f7ad1346b">
+<details><summary>output</summary>
 
+```
+Enter pass phrase for /etc/ssl/private/cakey.pem:
+Private-Key: (2048 bit, 2 primes)
+modulus:
+    00:b7:47:71:0d:7e:db:4c:7c:e3:6b:5d:84:59:ab:
+    ca:54:86:84:0f:0c:87:f3:a4:a4:2b:ca:63:12:f2:
+    81:11:1e:49:aa:0a:e1:19:a7:64:d4:89:98:ee:79:
+    a9:a5:38:fb:9e:a1:a5:20:09:31:74:3f:19:f2:59:
+    a4:99:3d:0c:ec:4c:29:fd:18:52:b7:05:c9:8c:d7:
+    49:de:bd:85:d3:42:c4:81:d3:33:23:90:c9:0f:f7:
+    ff:ac:55:96:c2:cb:e2:41:e5:f6:e1:02:b5:80:9c:
+    b0:3e:48:7c:c0:8e:5c:de:59:e2:0c:4c:da:db:6c:
+    5b:3e:3c:e1:54:79:9d:3c:b9:1a:77:98:97:f7:4b:
+    85:f9:58:1f:ff:2c:b2:70:8d:4a:a1:7c:53:04:53:
+    7b:73:50:ae:e0:13:e7:23:0e:1c:5a:f0:0b:1d:e3:
+    19:19:46:12:5c:a8:8a:15:48:b8:27:7b:db:b1:92:
+    fc:7f:98:83:ca:5e:52:79:b9:b8:40:33:06:ff:16:
+    03:d6:1e:46:b1:65:fa:25:77:90:ca:74:6a:2b:0b:
+    1f:6e:d3:fc:a2:12:10:37:47:b7:02:27:7e:94:2a:
+    cc:32:5a:54:52:6a:7c:d6:77:92:4a:e7:cd:38:ca:
+    36:73:c4:be:d0:95:fd:ba:4e:4f:f5:7c:91:01:60:
+    00:71
+publicExponent: 65537 (0x10001)
+privateExponent:
+    27:3d:1d:60:25:4b:b0:29:80:cb:08:bf:80:2f:3e:
+    67:30:51:6f:a3:60:2b:f2:90:cf:6b:4a:20:d1:58:
+    7e:a0:bc:66:b2:63:95:09:78:95:e4:4b:a0:aa:dd:
+    7e:29:1f:fd:cb:5f:bd:e7:19:f6:68:58:16:c1:c8:
+    72:a2:56:74:f4:ad:7c:a9:4b:74:31:c1:ff:ec:4b:
+    bd:6b:58:0e:6d:da:02:6d:84:22:56:2a:25:c8:13:
+    ae:02:b8:ff:45:85:50:54:7a:b1:9b:d1:de:12:2d:
+    cd:77:d9:75:a4:45:0f:b9:b0:a2:af:85:9f:ba:a8:
+    22:40:08:81:fc:73:84:7f:43:b7:19:e8:9e:d1:89:
+    c6:b5:30:40:2e:ec:64:4c:30:3b:60:36:f2:ff:21:
+    a8:79:b1:7b:57:24:d0:38:85:bb:38:e9:93:2c:c1:
+    08:b0:f1:a5:45:bd:84:a9:f6:e3:78:f3:4f:79:63:
+    f0:7f:60:36:de:17:e6:a2:2d:59:2a:24:e9:d3:4c:
+    b9:0a:5c:2b:d3:0d:e0:77:7a:43:1c:a7:18:74:67:
+    37:e8:5d:b5:65:58:f3:7d:65:bd:3e:5a:a0:56:14:
+    27:d0:17:c3:8d:3c:d9:b6:f5:ce:d4:de:89:47:fc:
+    57:b2:83:e9:29:73:a5:34:ed:66:a5:ff:ce:e8:4d:
+    9d
+prime1:
+    00:c8:0a:ca:50:4c:d5:8f:fc:4b:e0:0b:0a:5c:7b:
+    e9:c0:a6:7d:07:4a:f5:b9:b9:e4:a0:fb:ba:ec:a4:
+    64:86:29:29:f5:60:77:fb:91:43:9a:67:c0:f7:01:
+    d0:4d:10:cc:cc:61:92:f9:64:50:d3:57:2f:73:06:
+    34:4d:c1:9c:d3:63:6d:27:b2:74:72:2d:18:07:65:
+    d9:a3:4d:d9:05:47:b1:63:f7:e9:e8:39:fd:1a:8b:
+    6f:45:94:2f:49:31:be:29:9b:ab:7d:aa:27:b7:0a:
+    b8:28:0f:2f:86:ba:e9:4b:2d:9a:a8:92:3b:10:02:
+    d6:e9:fc:eb:a3:a6:90:3b:97
+prime2:
+    00:ea:8c:3b:27:a1:cf:42:c7:4c:3c:a4:fb:97:29:
+    0c:09:da:00:67:1f:eb:f2:e2:65:07:d5:7c:06:62:
+    52:43:f7:ab:3f:f0:92:80:d0:6c:fa:84:24:39:cb:
+    5b:29:37:0d:cf:ca:f5:ee:e4:8e:7c:80:47:12:03:
+    95:b0:ee:f3:5c:59:b2:eb:dc:4d:f1:60:a6:26:ca:
+    fa:2e:51:e0:c6:f9:12:53:7a:92:2e:48:63:84:84:
+    4d:30:cf:ab:e8:b4:7f:45:d9:82:d1:fe:32:3c:2c:
+    1f:77:8e:60:82:39:60:4b:e3:88:67:70:ec:b1:a4:
+    1d:ac:ce:98:37:8a:b8:c5:37
+exponent1:
+    00:92:f9:52:91:d3:11:e9:db:4d:88:0b:b4:8e:24:
+    c0:a6:b9:ec:0c:aa:a7:85:d0:ad:c9:15:8a:ce:09:
+    2e:8e:5f:ba:23:3d:c0:89:c5:bd:ec:b9:24:4e:97:
+    37:8b:17:b7:d0:c6:33:ed:26:26:38:50:cb:5c:f0:
+    87:07:46:24:4a:2f:b7:e8:3d:b6:4e:99:11:19:86:
+    5c:74:1e:63:3f:fc:df:b9:7a:51:92:3c:e0:d8:5a:
+    ef:e3:28:2f:e1:d0:39:4e:6a:c0:81:f0:bd:83:3f:
+    cd:f4:28:cc:1b:6a:42:b3:e8:8a:c4:25:c4:5d:4c:
+    28:c8:fb:f9:c9:60:3c:82:7b
+exponent2:
+    00:e5:54:6d:b6:87:88:ce:a3:6d:50:52:84:48:bd:
+    72:ae:e3:3f:c7:95:37:af:c9:5a:bd:79:28:86:59:
+    76:54:4c:82:5d:c7:4c:87:b4:c3:09:83:50:a4:4d:
+    c8:79:99:01:e1:2d:72:9f:bd:4b:f0:41:c0:bb:c5:
+    53:84:a7:6e:bd:da:5a:8e:31:5e:e8:66:f6:ae:31:
+    82:c2:ed:7d:d9:2e:c9:93:63:e2:30:6c:c9:19:55:
+    fe:df:7d:fe:79:4e:9a:ae:e2:48:fe:28:0c:58:37:
+    50:21:26:ce:08:26:2f:98:a4:05:c8:16:6a:e8:1a:
+    2e:85:bb:8e:ab:a7:f0:97:ab
+coefficient:
+    3d:32:8d:88:3e:30:dc:27:a4:c9:a2:d6:57:e1:10:
+    19:a1:75:b8:9d:50:bb:3d:4a:96:7d:4f:8f:a1:79:
+    16:0a:af:2a:2c:dd:0f:bd:38:ff:09:e2:9b:da:14:
+    5d:d6:23:90:a8:65:36:ba:e8:86:6c:7d:ae:e4:08:
+    48:28:d3:12:6f:f8:ab:93:79:db:75:7c:72:bd:e2:
+    e2:f3:d8:4e:17:b0:a4:86:e0:25:b5:20:c4:05:5a:
+    45:6a:ef:a8:25:25:96:bf:9c:c3:21:33:49:68:4d:
+    9a:cb:c0:3c:32:78:9d:f1:3c:0c:13:b7:a3:35:b2:
+    40:67:f6:91:e8:90:d3:a9
+writing RSA key
+-----BEGIN PRIVATE KEY-----
+MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQC3R3ENfttMfONr
+XYRZq8pUhoQPDIfzpKQrymMS8oERHkmqCuEZp2TUiZjueamlOPueoaUgCTF0Pxny
+WaSZPQzsTCn9GFK3BcmM10nevYXTQsSB0zMjkMkP9/+sVZbCy+JB5fbhArWAnLA+
+SHzAjlzeWeIMTNrbbFs+POFUeZ08uRp3mJf3S4X5WB//LLJwjUqhfFMEU3tzUK7g
+E+cjDhxa8Asd4xkZRhJcqIoVSLgne9uxkvx/mIPKXlJ5ubhAMwb/FgPWHkaxZfol
+d5DKdGorCx9u0/yiEhA3R7cCJ36UKswyWlRSanzWd5JK5804yjZzxL7Qlf26Tk/1
+fJEBYABxAgMBAAECggEAJz0dYCVLsCmAywi/gC8+ZzBRb6NgK/KQz2tKINFYfqC8
+ZrJjlQl4leRLoKrdfikf/ctfvecZ9mhYFsHIcqJWdPStfKlLdDHB/+xLvWtYDm3a
+Am2EIlYqJcgTrgK4/0WFUFR6sZvR3hItzXfZdaRFD7mwoq+Fn7qoIkAIgfxzhH9D
+txnontGJxrUwQC7sZEwwO2A28v8hqHmxe1ck0DiFuzjpkyzBCLDxpUW9hKn243jz
+T3lj8H9gNt4X5qItWSok6dNMuQpcK9MN4Hd6QxynGHRnN+hdtWVY831lvT5aoFYU
+J9AXw4082bb1ztTeiUf8V7KD6SlzpTTtZqX/zuhNnQKBgQDICspQTNWP/EvgCwpc
+e+nApn0HSvW5ueSg+7rspGSGKSn1YHf7kUOaZ8D3AdBNEMzMYZL5ZFDTVy9zBjRN
+wZzTY20nsnRyLRgHZdmjTdkFR7Fj9+noOf0ai29FlC9JMb4pm6t9qie3CrgoDy+G
+uulLLZqokjsQAtbp/OujppA7lwKBgQDqjDsnoc9Cx0w8pPuXKQwJ2gBnH+vy4mUH
+1XwGYlJD96s/8JKA0Gz6hCQ5y1spNw3PyvXu5I58gEcSA5Ww7vNcWbLr3E3xYKYm
+yvouUeDG+RJTepIuSGOEhE0wz6votH9F2YLR/jI8LB93jmCCOWBL44hncOyxpB2s
+zpg3irjFNwKBgQCS+VKR0xHp202IC7SOJMCmuewMqqeF0K3JFYrOCS6OX7ojPcCJ
+xb3suSROlzeLF7fQxjPtJiY4UMtc8IcHRiRKL7foPbZOmREZhlx0HmM//N+5elGS
+PODYWu/jKC/h0DlOasCB8L2DP830KMwbakKz6IrEJcRdTCjI+/nJYDyCewKBgQDl
+VG22h4jOo21QUoRIvXKu4z/HlTevyVq9eSiGWXZUTIJdx0yHtMMJg1CkTch5mQHh
+LXKfvUvwQcC7xVOEp2692lqOMV7oZvauMYLC7X3ZLsmTY+IwbMkZVf7fff55Tpqu
+4kj+KAxYN1AhJs4IJi+YpAXIFmroGi6Fu46rp/CXqwKBgD0yjYg+MNwnpMmi1lfh
+EBmhdbidULs9SpZ9T4+heRYKryos3Q+9OP8J4pvaFF3WI5CoZTa66IZsfa7kCEgo
+0xJv+KuTedt1fHK94uLz2E4XsKSG4CW1IMQFWkVq76glJZa/nMMhM0loTZrLwDwy
+eJ3xPAwTt6M1skBn9pHokNOp
+-----END PRIVATE KEY-----
+```
+
+</details>
+
+```
+openssl x509 -text -in cacert.pem
+```
+
+<details><summary>output</summary>
+
+```
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            0b:30:07:ef:3a:e7:f5:0d:d6:10:2a:8e:da:cf:a6:06:da:01:5d:3b
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: C = US, ST = server, L = ca, O = server, OU = ca, CN = ca.com, emailAddress = ca@ca.com
+        Validity
+            Not Before: Jul 21 05:24:35 2023 GMT
+            Not After : Jul 18 05:24:35 2033 GMT
+        Subject: C = US, ST = server, L = ca, O = server, OU = ca, CN = ca.com, emailAddress = ca@ca.com
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:b7:47:71:0d:7e:db:4c:7c:e3:6b:5d:84:59:ab:
+                    ca:54:86:84:0f:0c:87:f3:a4:a4:2b:ca:63:12:f2:
+                    81:11:1e:49:aa:0a:e1:19:a7:64:d4:89:98:ee:79:
+                    a9:a5:38:fb:9e:a1:a5:20:09:31:74:3f:19:f2:59:
+                    a4:99:3d:0c:ec:4c:29:fd:18:52:b7:05:c9:8c:d7:
+                    49:de:bd:85:d3:42:c4:81:d3:33:23:90:c9:0f:f7:
+                    ff:ac:55:96:c2:cb:e2:41:e5:f6:e1:02:b5:80:9c:
+                    b0:3e:48:7c:c0:8e:5c:de:59:e2:0c:4c:da:db:6c:
+                    5b:3e:3c:e1:54:79:9d:3c:b9:1a:77:98:97:f7:4b:
+                    85:f9:58:1f:ff:2c:b2:70:8d:4a:a1:7c:53:04:53:
+                    7b:73:50:ae:e0:13:e7:23:0e:1c:5a:f0:0b:1d:e3:
+                    19:19:46:12:5c:a8:8a:15:48:b8:27:7b:db:b1:92:
+                    fc:7f:98:83:ca:5e:52:79:b9:b8:40:33:06:ff:16:
+                    03:d6:1e:46:b1:65:fa:25:77:90:ca:74:6a:2b:0b:
+                    1f:6e:d3:fc:a2:12:10:37:47:b7:02:27:7e:94:2a:
+                    cc:32:5a:54:52:6a:7c:d6:77:92:4a:e7:cd:38:ca:
+                    36:73:c4:be:d0:95:fd:ba:4e:4f:f5:7c:91:01:60:
+                    00:71
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Subject Key Identifier: 
+                0D:D0:F7:73:93:A1:D0:09:49:EC:D1:32:13:B9:D7:CE:17:66:34:E1
+            X509v3 Authority Key Identifier: 
+                0D:D0:F7:73:93:A1:D0:09:49:EC:D1:32:13:B9:D7:CE:17:66:34:E1
+            X509v3 Basic Constraints: critical
+                CA:TRUE
+    Signature Algorithm: sha256WithRSAEncryption
+    Signature Value:
+        97:24:d2:b2:9c:cd:ec:5b:e5:5a:fd:f3:cb:23:b4:1c:03:2a:
+        13:8d:30:83:50:bc:0e:c4:99:e1:7e:49:95:01:8b:90:13:88:
+        34:18:52:60:dd:3e:4e:fd:b9:e9:e9:f7:76:01:00:58:04:60:
+        77:eb:67:48:c6:c6:ed:4b:f7:18:1a:25:b1:23:56:b2:0b:2d:
+        ac:c3:75:c9:8e:bb:85:17:54:d6:83:c5:42:5c:7f:75:d1:3f:
+        65:99:16:b5:a2:11:d2:39:99:5f:60:6d:1f:98:80:33:52:2f:
+        46:8a:be:d3:a4:ad:29:a3:ff:63:b4:e6:f9:0e:f5:9e:c7:ee:
+        61:57:ac:fc:46:e9:31:bf:61:2a:5b:88:63:e6:5d:52:d1:88:
+        78:30:4f:3b:ff:ee:9c:cb:90:79:9f:e3:9a:34:17:4f:ef:f7:
+        5c:e7:e0:78:f0:e6:c7:17:40:bf:e3:09:a7:f9:9b:21:7c:76:
+        aa:84:fb:d5:11:cf:c2:5d:79:c1:68:50:0c:86:a3:1c:cb:32:
+        91:f4:ff:f7:b9:b5:90:0d:ba:72:c8:d6:2b:f4:47:ce:cf:c1:
+        06:40:42:1a:ec:6c:d3:b0:fe:83:96:c7:24:a0:8c:ae:5e:ce:
+        3d:17:c3:5e:2e:c9:10:9d:bc:a8:0f:71:b0:b2:85:0e:c0:76:
+        a4:76:62:42
+-----BEGIN CERTIFICATE-----
+MIIDyTCCArGgAwIBAgIUCzAH7zrn9Q3WECqO2s+mBtoBXTswDQYJKoZIhvcNAQEL
+BQAwdDELMAkGA1UEBhMCVVMxDzANBgNVBAgMBnNlcnZlcjELMAkGA1UEBwwCY2Ex
+DzANBgNVBAoMBnNlcnZlcjELMAkGA1UECwwCY2ExDzANBgNVBAMMBmNhLmNvbTEY
+MBYGCSqGSIb3DQEJARYJY2FAY2EuY29tMB4XDTIzMDcyMTA1MjQzNVoXDTMzMDcx
+ODA1MjQzNVowdDELMAkGA1UEBhMCVVMxDzANBgNVBAgMBnNlcnZlcjELMAkGA1UE
+BwwCY2ExDzANBgNVBAoMBnNlcnZlcjELMAkGA1UECwwCY2ExDzANBgNVBAMMBmNh
+LmNvbTEYMBYGCSqGSIb3DQEJARYJY2FAY2EuY29tMIIBIjANBgkqhkiG9w0BAQEF
+AAOCAQ8AMIIBCgKCAQEAt0dxDX7bTHzja12EWavKVIaEDwyH86SkK8pjEvKBER5J
+qgrhGadk1ImY7nmppTj7nqGlIAkxdD8Z8lmkmT0M7Ewp/RhStwXJjNdJ3r2F00LE
+gdMzI5DJD/f/rFWWwsviQeX24QK1gJywPkh8wI5c3lniDEza22xbPjzhVHmdPLka
+d5iX90uF+Vgf/yyycI1KoXxTBFN7c1Cu4BPnIw4cWvALHeMZGUYSXKiKFUi4J3vb
+sZL8f5iDyl5Sebm4QDMG/xYD1h5GsWX6JXeQynRqKwsfbtP8ohIQN0e3Aid+lCrM
+MlpUUmp81neSSufNOMo2c8S+0JX9uk5P9XyRAWAAcQIDAQABo1MwUTAdBgNVHQ4E
+FgQUDdD3c5Oh0AlJ7NEyE7nXzhdmNOEwHwYDVR0jBBgwFoAUDdD3c5Oh0AlJ7NEy
+E7nXzhdmNOEwDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAQEAlyTS
+spzN7FvlWv3zyyO0HAMqE40wg1C8DsSZ4X5JlQGLkBOINBhSYN0+Tv256en3dgEA
+WARgd+tnSMbG7Uv3GBolsSNWsgstrMN1yY67hRdU1oPFQlx/ddE/ZZkWtaIR0jmZ
+X2BtH5iAM1IvRoq+06StKaP/Y7Tm+Q71nsfuYVes/EbpMb9hKluIY+ZdUtGIeDBP
+O//unMuQeZ/jmjQXT+/3XOfgePDmxxdAv+MJp/mbIXx2qoT71RHPwl15wWhQDIaj
+HMsykfT/97m1kA26csjWK/RHzs/BBkBCGuxs07D+g5bHJKCMrl7OPRfDXi7JEJ28
+qA9xsLKFDsB2pHZiQg==
+-----END CERTIFICATE-----
+```
+
+</details>
+
+You will then be asked to enter the details about the certificate.
+
+Now install the root certificate and key:
+
+```
+sudo mv cakey.pem /etc/ssl/private/
+sudo mv cacert.pem /etc/ssl/certs/
+```
+
+Enter the following to generate a certificate signed by the CA:
+
+```
+sudo openssl ca -in server.csr -config /etc/ssl/openssl.cnf -extfile v3.ext
+```
+
+After entering the password for the CA key, you will be prompted to sign the certificate, and again to commit the new certificate. You should then see a somewhat large amount of output related to the certificate creation.
+
+There should now be a new file, /etc/ssl/newcerts/01.pem. Subsequent certificates will be named 02.pem, 03.pem, etc.
+
+
+
+<details><summary>output</summary>
+
+```
+Using configuration from /etc/ssl/openssl.cnf
+Enter pass phrase for /etc/ssl/private/cakey.pem:
+Check that the request matches the signature
+Signature ok
+Certificate Details:
+        Serial Number: 1 (0x1)
+        Validity
+            Not Before: Jul 21 05:25:05 2023 GMT
+            Not After : Jul 20 05:25:05 2024 GMT
+        Subject:
+            countryName               = US
+            stateOrProvinceName       = server
+            organizationName          = server
+            organizationalUnitName    = server
+            commonName                = server.com
+            emailAddress              = server@server.com
+        X509v3 extensions:
+            X509v3 Basic Constraints: 
+                CA:FALSE
+            X509v3 Subject Key Identifier: 
+                E4:3D:E3:E4:31:1A:53:B4:A2:79:E8:47:4A:28:92:22:37:6A:57:F2
+            X509v3 Authority Key Identifier: 
+                0D:D0:F7:73:93:A1:D0:09:49:EC:D1:32:13:B9:D7:CE:17:66:34:E1
+Certificate is to be certified until Jul 20 05:25:05 2024 GMT (365 days)
+Sign the certificate? [y/n]:y
+1 out of 1 certificate requests certified, commit? [y/n]y
+Write out database with 1 new entries
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number: 1 (0x1)
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: C=US, ST=server, L=ca, O=server, OU=ca, CN=ca.com/emailAddress=ca@ca.com
+        Validity
+            Not Before: Jul 21 05:25:05 2023 GMT
+            Not After : Jul 20 05:25:05 2024 GMT
+        Subject: C=US, ST=server, O=server, OU=server, CN=server.com/emailAddress=server@server.com
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:a4:c9:28:11:92:15:b8:a3:e0:e9:52:b7:76:ae:
+                    90:e2:ef:c8:38:dd:d3:bc:ae:1a:88:58:f5:1b:70:
+                    16:58:13:3f:47:1a:eb:99:61:01:3e:99:d7:b1:87:
+                    fc:4b:07:3d:fc:6f:7d:44:d5:05:ec:01:c5:60:37:
+                    d6:0b:80:f1:92:9f:30:eb:90:1a:76:7a:aa:6c:d5:
+                    7d:6b:cd:44:ba:a3:2b:46:24:83:46:75:8f:49:4c:
+                    a1:8a:cc:d6:be:61:be:30:ea:a8:fc:fc:4b:a8:9f:
+                    82:79:64:fd:bf:d8:62:bd:7c:41:ee:40:5e:24:d3:
+                    0d:24:27:d8:6d:2b:d8:b4:26:da:6c:55:b3:f3:17:
+                    b8:1d:c4:86:00:de:d7:ee:0b:a2:e2:aa:2e:16:4a:
+                    c9:b8:a9:13:70:93:55:fe:46:31:a5:75:71:a7:2b:
+                    1f:64:4c:63:94:06:74:cb:23:90:c0:19:a9:05:ba:
+                    da:60:7e:1a:c0:1d:db:7c:db:44:bf:3a:e3:d1:0c:
+                    29:39:3d:b4:7f:ed:be:26:3f:9b:6e:bc:a9:3b:fa:
+                    5f:dd:de:38:69:35:05:2a:3e:2c:16:c8:f5:fe:66:
+                    c6:3e:db:f3:b3:92:ba:40:8f:fd:71:31:d9:f0:de:
+                    5f:31:1f:c4:8e:40:6b:4f:25:cb:f0:77:c1:8f:95:
+                    a0:ad
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Basic Constraints: 
+                CA:FALSE
+            X509v3 Subject Key Identifier: 
+                E4:3D:E3:E4:31:1A:53:B4:A2:79:E8:47:4A:28:92:22:37:6A:57:F2
+            X509v3 Authority Key Identifier: 
+                0D:D0:F7:73:93:A1:D0:09:49:EC:D1:32:13:B9:D7:CE:17:66:34:E1
+    Signature Algorithm: sha256WithRSAEncryption
+    Signature Value:
+        ab:d7:8b:49:58:41:19:bb:00:e9:01:07:41:90:0a:ac:30:8f:
+        70:08:7c:df:89:62:0e:3f:6d:44:86:01:b8:c7:8a:3e:86:e2:
+        57:ef:c0:a5:dd:7e:97:fc:91:99:f6:ed:bc:65:45:0c:ec:8a:
+        aa:42:26:a1:f7:c5:ec:d6:72:6c:19:11:d0:4d:34:82:7d:be:
+        45:fe:d4:67:4c:c1:0e:c2:99:4c:40:dc:b8:71:4a:a8:a8:4c:
+        58:92:7a:86:5f:7d:64:62:a2:10:c4:b3:b3:f8:cf:0c:ba:db:
+        42:33:bf:e0:07:7e:43:db:3c:e2:a4:ee:b4:fa:62:68:87:75:
+        ce:19:f8:82:8e:84:83:a3:be:9a:bd:d8:a3:63:d5:b4:8a:0b:
+        8e:ab:77:42:db:bb:33:34:3d:12:6e:12:54:d0:b7:4e:27:f0:
+        e2:5f:c0:6e:11:9f:22:c0:0f:c3:c2:4d:0a:1e:e8:df:44:89:
+        de:a0:e5:37:6e:90:93:b4:e4:cd:05:70:7d:ce:7d:d9:0b:a8:
+        a5:98:ae:84:cf:d4:c7:66:e4:af:d5:1b:30:40:3d:45:06:10:
+        ee:4b:56:12:b8:1a:b7:5d:52:d7:b5:1a:72:0f:b8:2f:54:5f:
+        9b:28:8a:93:cb:13:ef:4c:3f:ae:50:a5:f7:c3:90:9a:a4:38:
+        25:42:65:a4
+-----BEGIN CERTIFICATE-----
+MIIDszCCApugAwIBAgIBATANBgkqhkiG9w0BAQsFADB0MQswCQYDVQQGEwJVUzEP
+MA0GA1UECAwGc2VydmVyMQswCQYDVQQHDAJjYTEPMA0GA1UECgwGc2VydmVyMQsw
+CQYDVQQLDAJjYTEPMA0GA1UEAwwGY2EuY29tMRgwFgYJKoZIhvcNAQkBFgljYUBj
+YS5jb20wHhcNMjMwNzIxMDUyNTA1WhcNMjQwNzIwMDUyNTA1WjB3MQswCQYDVQQG
+EwJVUzEPMA0GA1UECAwGc2VydmVyMQ8wDQYDVQQKDAZzZXJ2ZXIxDzANBgNVBAsM
+BnNlcnZlcjETMBEGA1UEAwwKc2VydmVyLmNvbTEgMB4GCSqGSIb3DQEJARYRc2Vy
+dmVyQHNlcnZlci5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCk
+ySgRkhW4o+DpUrd2rpDi78g43dO8rhqIWPUbcBZYEz9HGuuZYQE+mdexh/xLBz38
+b31E1QXsAcVgN9YLgPGSnzDrkBp2eqps1X1rzUS6oytGJINGdY9JTKGKzNa+Yb4w
+6qj8/Euon4J5ZP2/2GK9fEHuQF4k0w0kJ9htK9i0JtpsVbPzF7gdxIYA3tfuC6Li
+qi4WSsm4qRNwk1X+RjGldXGnKx9kTGOUBnTLI5DAGakFutpgfhrAHdt820S/OuPR
+DCk5PbR/7b4mP5tuvKk7+l/d3jhpNQUqPiwWyPX+ZsY+2/OzkrpAj/1xMdnw3l8x
+H8SOQGtPJcvwd8GPlaCtAgMBAAGjTTBLMAkGA1UdEwQCMAAwHQYDVR0OBBYEFOQ9
+4+QxGlO0onnoR0ookiI3alfyMB8GA1UdIwQYMBaAFA3Q93OTodAJSezRMhO5184X
+ZjThMA0GCSqGSIb3DQEBCwUAA4IBAQCr14tJWEEZuwDpAQdBkAqsMI9wCHzfiWIO
+P21EhgG4x4o+huJX78Cl3X6X/JGZ9u28ZUUM7IqqQiah98Xs1nJsGRHQTTSCfb5F
+/tRnTMEOwplMQNy4cUqoqExYknqGX31kYqIQxLOz+M8MuttCM7/gB35D2zzipO60
++mJoh3XOGfiCjoSDo76avdijY9W0iguOq3dC27szND0SbhJU0LdOJ/DiX8BuEZ8i
+wA/Dwk0KHujfRIneoOU3bpCTtOTNBXB9zn3ZC6ilmK6Ez9THZuSv1RswQD1FBhDu
+S1YSuBq3XVLXtRpyD7gvVF+bKIqTyxPvTD+uUKX3w5CapDglQmWk
+-----END CERTIFICATE-----
+Data Base Updated
+```
+
+</details>
+
+* `v3.ext`
+  ```
+  authorityKeyIdentifier=keyid,issuer
+  basicConstraints=CA:FALSE
+  keyUsage = digitalSignature, nonRepudiation, keyEncipherment, dataEncipherment
+  subjectAltName = @alt_names
+
+  [alt_names]
+  DNS.1 = server.com
+  ```
+* [Invalid self signed SSL cert - "Subject Alternative Name Missing"](https://stackoverflow.com/questions/43665243/invalid-self-signed-ssl-cert-subject-alternative-name-missing)](https://stackoverflow.com/questions/43665243/invalid-self-signed-ssl-cert-subject-alternative-name-missing/43665244#43665244)
+
+Finally, copy the new certificate to the host that needs it, and configure the appropriate applications to use it. 
