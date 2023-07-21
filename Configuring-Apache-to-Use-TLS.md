@@ -52,5 +52,4 @@ Assume that the client side with the browser is macbook.
 Download: `/etc/ssl/certs/cacert.pem` on the local of macbook.
 and set the ca certificates in Keychain Access.
 
-<img width="989" alt="image" src="https://github.com/toge510/homelab/assets/38236031/5d25cd22-db0f-4004-a4b8-8e4f7ad1346b">
-
+<img width="989" alt="image" src="https://github.com/toge510/homelab/assets/38236031/dc9cdee4-cd4b-4ec3-9d40-d915795dda21">
