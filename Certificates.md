@@ -316,8 +316,20 @@ openssl req -new -x509 -extensions v3_ca -keyout cakey.pem -out cacert.pem -days
 * `cakey.pem`: root private key
 * `cacert.pem`: root certificate 
 
-*policy match,/etc/ssl/openssl.cnf. 
-https://stackoverflow.com/questions/6976127/signing-a-certificate-with-my-ca
+*Be careful about _[ policy match ]_ in `/etc/ssl/openssl.cnf`.  
+
+CN,SOP,ON of CA cert can match with the those of server cert in the following ex.
+
+```
+# For the CA policy
+[ policy_match ]
+countryName		= match
+stateOrProvinceName	= match
+organizationName	= match
+organizationalUnitName	= optional
+commonName		= supplied
+emailAddress		= optional
+```
 
 Display the information stored in an root private key and certificate files.
 
