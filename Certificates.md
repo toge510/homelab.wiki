@@ -305,7 +305,9 @@ serial          = $dir/CA/serial        # The current serial number
 private_key     = $dir/private/cakey.pem# The private key
 ```
 
-Next, create the root certificate:
+Next, create the self-signed root certificate:
+
+
 
 ```
 openssl req -new -x509 -extensions v3_ca -keyout cakey.pem -out cacert.pem -days 3650
@@ -559,7 +561,7 @@ sudo openssl ca -in server.csr -config /etc/ssl/openssl.cnf -extfile v3.ext
 
 After entering the password for the CA key, you will be prompted to sign the certificate, and again to commit the new certificate. You should then see a somewhat large amount of output related to the certificate creation.
 
-There should now be a new file, /etc/ssl/newcerts/01.pem. Subsequent certificates will be named 02.pem, 03.pem, etc.
+There should now be a new file, `/etc/ssl/newcerts/01.pem`. Subsequent certificates will be named 02.pem, 03.pem, etc.
 
 
 
@@ -687,6 +689,20 @@ Data Base Updated
   [alt_names]
   DNS.1 = server.com
   ```
-* [Invalid self signed SSL cert - "Subject Alternative Name Missing"](https://stackoverflow.com/questions/43665243/invalid-self-signed-ssl-cert-subject-alternative-name-missing)](https://stackoverflow.com/questions/43665243/invalid-self-signed-ssl-cert-subject-alternative-name-missing/43665244#43665244)
+* [Invalid self signed SSL cert - "Subject Alternative Name Missing"](https://stackoverflow.com/questions/43665243/invalid-self-signed-ssl-cert-subject-alternative-name-missing)]
 
 Finally, copy the new certificate to the host that needs it, and configure the appropriate applications to use it. 
+
+---------------------------
+
+Summary
+
+* CA private key: `/etc/ssl/private/cakey.pem`
+* CA certificate: `/etc/ssl/certs/cacert.pem`
+* Server private key: `/etc/ssl/private/server.key`
+* Server certificate signed by CA: `/etc/ssl/newcerts/01.pem`
+
+```
+$ openssl verify -CAfile /etc/ssl/certs/cacert.pem /etc/ssl/newcerts/01.pem
+/etc/ssl/newcerts/01.pem: OK
+```
