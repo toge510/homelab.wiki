@@ -63,8 +63,8 @@ Access the browser with `https://server.com`.
 </div>
 
 <div align="center">
-<img src="https://github.com/toge510/homelab/assets/38236031/fe239aef-ce13-41f1-a749-c90bcebeba97">
-<img src="https://github.com/toge510/homelab/assets/38236031/9af6a5b8-c195-4261-9617-de379a7f97e4">
+<img src="https://github.com/toge510/homelab/assets/38236031/fe239aef-ce13-41f1-a749-c90bcebeba97"　style="display:inline-block; margin-right: 10px;">
+<img src="https://github.com/toge510/homelab/assets/38236031/9af6a5b8-c195-4261-9617-de379a7f97e4"　style="display:inline-block;>
 </div>
 
 ## Google chrome dev tools 
