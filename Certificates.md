@@ -706,3 +706,7 @@ Summary
 $ openssl verify -CAfile /etc/ssl/certs/cacert.pem /etc/ssl/newcerts/01.pem
 /etc/ssl/newcerts/01.pem: OK
 ```
+
+## _References_
+
+* [Security - Certificates](https://ubuntu.com/server/docs/security-certificates)
