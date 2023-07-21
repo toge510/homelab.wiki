@@ -707,7 +707,7 @@ Data Base Updated
   [alt_names]
   DNS.1 = server.com
   ```
-* [Invalid self signed SSL cert - "Subject Alternative Name Missing"](https://stackoverflow.com/questions/43665243/invalid-self-signed-ssl-cert-subject-alternative-name-missing)]
+* [Invalid self signed SSL cert - "Subject Alternative Name Missing"](https://stackoverflow.com/questions/43665243/invalid-self-signed-ssl-cert-subject-alternative-name-missing)
 
 Finally, copy the new certificate to the host that needs it, and configure the appropriate applications to use it. 
 
