@@ -72,3 +72,4 @@ mode.
 
 * `<C-r>{register}`: convenient for pasting a few words from Insert
 mode
+* `<C-r>=6*35<CR>`: expression register.  
