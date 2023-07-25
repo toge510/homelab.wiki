@@ -57,7 +57,7 @@ Table. Repeatable Actions and How to Reverse Them
 
 ## Insert mode
 
-## Switching mode
+### Switching mode
 
 * `<Esc>` = `<C-[>`: Switch to Normal mode
 * `C-o`: Switch to insert Normal mode   
@@ -65,7 +65,7 @@ Table. Repeatable Actions and How to Reverse Them
 bullet. We can fire off a single command, after which we’ll be returned to
 Insert mode immediately.)
 
-## Register
+### Register
 
 Sometimes we want to paste text into the document without leaving Insert
 mode.
