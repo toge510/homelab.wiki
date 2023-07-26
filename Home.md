@@ -21,4 +21,5 @@
 
 * [Multipass memo](https://github.com/toge510/homelab/wiki/Multipass-memo)
 * [How to access my homelab from external environment](https://github.com/toge510/homelab/wiki/How-to-access-my-homelab-from-external-environment)
+* [Powerline‐shell](https://github.com/toge510/homelab/wiki/Powerline%E2%80%90shell)
 * [Vim](https://github.com/toge510/homelab/wiki/Vim)
