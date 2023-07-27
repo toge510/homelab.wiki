@@ -22,6 +22,7 @@
 * `>G`: increases the indentation from the current line until
 the end of the file
 * `>{motion}`: Shift {motion} lines one 'shiftwidth' rightwards
+* `ga`: find out the numeric code
 
 | Compound Command | Equivalent in Longhand |
 | ------ | ------ |
@@ -56,6 +57,8 @@ Table. Repeatable Actions and How to Reverse Them
 * `zz`:  Redraw, line at center of window and put the cursor in the same column.
 
 ## Insert mode
+
+* `<C-v>{code}`: Insert any arbitrary character if we know its numeric code.
 
 ### Switching mode
 
