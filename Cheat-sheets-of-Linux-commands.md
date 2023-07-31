@@ -28,3 +28,5 @@
 * `findmnt`: Find your filesystem.
 * `lsblk`: Lists information about devices.
 * `blkid`: Lists all recognized partitions and their Universally Unique Identifier (UUID).
+* `fdisk`: A program for managing partition tables and partitions on a hard disk.
+* `cfdisk`: A program for managing partition tables and partitions on a hard disk using a curses UI.
