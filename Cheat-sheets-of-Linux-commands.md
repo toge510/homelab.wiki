@@ -30,8 +30,6 @@
 * `blkid`: Lists all recognized partitions and their Universally Unique Identifier (UUID).
 * `fdisk`: A program for managing partition tables and partitions on a hard disk.
 * `cfdisk`: A program for managing partition tables and partitions on a hard disk using a curses UI.
-
-## File system
-
 * `chattr`: Change attributes of files or directories.
 * `lsattr`: List file attributes on a Linux filesystem.
+* `quota`: Display users' disk space usage and allocated limits.
