@@ -21,3 +21,10 @@
 
 * `last`: View the last logged in users.
 * `lastlog`: Display the most recent login of all users.
+
+## Storage management
+
+* `df`: Gives an overview of the filesystem disk space usage.
+* `findmnt`: Find your filesystem.
+* `lsblk`: Lists information about devices.
+* `blkid`: Lists all recognized partitions and their Universally Unique Identifier (UUID).
