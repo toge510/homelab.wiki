@@ -76,3 +76,10 @@ mode.
 * `<C-r>{register}`: convenient for pasting a few words from Insert
 mode
 * `<C-r>=6*35<CR>`: expression register.  
+
+### Replace mode
+
+* `R{char}`: Enter Replace mode: Each character you type replaces an existing character.
+* `gR{char}`: Enter Virtual Replace mode: Each character you type replaces an existing character in screen space. So a <Tab> may replace several characters at once.
+* `r{char}`: Replace the character under the cursor with {char}.
+* `gr{char}`: Replace the virtual character under the cursor with {char}. This replaces in screen space, not file space.
