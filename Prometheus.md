@@ -30,3 +30,8 @@ Prometheus
 
 * [Collect Docker metrics with Prometheus](https://docs.docker.com/config/daemon/prometheus/)
 * [MONITORING DOCKER CONTAINER METRICS USING CADVISOR](https://prometheus.io/docs/guides/cadvisor/#monitoring-docker-container-metrics-using-cadvisor)
+
+## PromQL
+
+* [Querying basics](https://prometheus.io/docs/prometheus/latest/querying/basics/)
+* https://github.com/google/re2/wiki/Syntax
