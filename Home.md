@@ -8,6 +8,10 @@
 
 * [Arkime](https://github.com/toge510/homelab/wiki/Arkime)
 
+## Prometheus
+
+* [How to fetch metrics from xserver target](https://github.com/toge510/homelab/wiki/How-to-fetch-metrics-from-xserver-target)
+
 ## TLS
 
 * [Certificates](https://github.com/toge510/homelab/wiki/Certificates)
