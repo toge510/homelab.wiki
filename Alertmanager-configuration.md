@@ -38,3 +38,4 @@ _references_
 * [Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/)
 * [Alertmanager configuration](https://prometheus.io/docs/alerting/latest/configuration/)
 * [examples/simple.yml](https://github.com/prometheus/alertmanager/blob/main/doc/examples/simple.yml)
+* [NOTIFICATION TEMPLATE EXAMPLES](https://prometheus.io/docs/alerting/latest/notification_examples/)
