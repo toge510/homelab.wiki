@@ -49,4 +49,28 @@ Access the web UI(`localhost:9090`) and confirm the alert rules are set.
 
 ## [Configure Prometheus](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#alertmanager_config) to talk to the Alertmanager
 
+Run Alertmanager and set its configuration in prometheus configuration file.   
+An alertmanager_config section specifies Alertmanager instances the Prometheus server sends alerts to.
+
+```
+# Alertmanager configuration
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - alertmanager:9093
+```
+
+Reload a prometheus configuration to reflect the Alertmanager configuration. 
+and set `light_up == 0` to generate the alert as a test.
+
+Web UI(`localhost:9090`)
+
+![image](https://github.com/toge510/homelab/assets/38236031/e55d1754-5a81-4519-8f18-7616caa0ab4b)
+
+Alertmanager(`localhost:9093`)
+
+![image](https://github.com/toge510/homelab/assets/38236031/19c9e0aa-e250-4b7f-ae31-c4117da40e07)
+
+
 ## Setup and [configure](https://prometheus.io/docs/alerting/latest/configuration/) the Alertmanager
