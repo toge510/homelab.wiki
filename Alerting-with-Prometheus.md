@@ -8,25 +8,31 @@ flowchart LR;
 
 I'd like to share the steps to setting up alerting and notifications with an example.
 
+<br></br>
+
 ## Create [alerting rules](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/) in Prometheus
 
-Create the alerting rule as shown below in `rules.yml`
+Create the alerting rule as shown below in `rules.yml` to specify the conditions when you would like to be alerted.
 
 ```
 groups:
 - name: example
   rules:
-  - alert: light_off
-    expr: light_up == 0
-    for: 30s
-    labels:
-      severity: page
-    annotations:
-      summary: "Instance {{ $labels.instance }} light off"
-      description: "{{ $labels.instance }} of job {{ $labels.job }} light has been off for more than 30 seconds."
+    - alert: DiskSpaceAlert
+      expr: 100 - ((node_filesystem_avail_bytes{mountpoint="/"} * 100) / node_filesystem_size_bytes{mountpoint="/"}) > 90
+      for: 10s  # Trigger alert if condition met for 10s 
+      labels:
+        severity: critical
+      annotations:
+        summary: "Instance {{ $labels.instance }} : High Disk Space Usage Instance"
+        description: "Instance {{ $labels.instance }} of job {{ $labels.job }} : Disk space usage on root filesystem is above 90%"
 ```
 
-and set rules file in prometheus config file(`prometheus.yaml`).
+*Evaluating the metrics in Prometheus UI to see which instances are running.
+
+![image](https://github.com/toge510/homelab/assets/38236031/4459ab33-9515-4245-b782-2b8d494fdeb9)
+
+Set rules file in prometheus config file(`prometheus.yaml`).
 
 ```
 # Load rules once and periodically evaluate them according to the global 'evaluation_interval'.
@@ -40,12 +46,13 @@ You can reload a prometheus configuration by sending a HTTP POST request to the 
 curl -i -XPOST localhost:9090/-/reload
 ```
 
-Access the web UI(`localhost:9090`) and confirm the alert rules are set.
+Access the Prometheus UI(`localhost:9090`) and confirm the alert rules are set.
 
-![image](https://github.com/toge510/homelab/assets/38236031/27c909cd-cf40-4344-b12a-8e5d7917de19)
+![image](https://github.com/toge510/homelab/assets/38236031/e9463890-298d-4b96-aafe-eadd2bee753f)
 
-![image](https://github.com/toge510/homelab/assets/38236031/eb66b6e6-732a-4464-ab26-a1385c49d9c5)
+![image](https://github.com/toge510/homelab/assets/38236031/3408deac-3439-4600-945a-04e624f3d96d)
 
+<br></br>
 
 ## [Configure Prometheus](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#alertmanager_config) to talk to the Alertmanager
 
@@ -62,16 +69,17 @@ alerting:
 ```
 
 Reload a prometheus configuration to reflect the Alertmanager configuration. 
-and set `light_up == 0` to make the alert fired as a test.
+and update the criteria of alert condition in `rules.yml` from 90% to 80% to make the alert fired as a test.
 
-Web UI(`localhost:9090`)
+Prometheus UI(`localhost:9090`)
 
-![image](https://github.com/toge510/homelab/assets/38236031/e55d1754-5a81-4519-8f18-7616caa0ab4b)
+![image](https://github.com/toge510/homelab/assets/38236031/91c6c9cd-79d9-4f9b-8bbb-c43e6f89c5dc)
 
 Alertmanager(`localhost:9093`)
 
-![image](https://github.com/toge510/homelab/assets/38236031/19c9e0aa-e250-4b7f-ae31-c4117da40e07)
+![image](https://github.com/toge510/homelab/assets/38236031/0eeceb63-bce6-4e3e-89a6-ae57caca40d8)
 
+<br></br>
 
 ## Setup and [configure](https://prometheus.io/docs/alerting/latest/configuration/) the Alertmanager
 
