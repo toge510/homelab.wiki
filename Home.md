@@ -11,6 +11,7 @@
 ## Prometheus
 
 * [How to fetch metrics from xserver target](https://github.com/toge510/homelab/wiki/How-to-fetch-metrics-from-xserver-target)
+* [Alerting with Prometheus](https://github.com/toge510/homelab/wiki/Alerting-with-Prometheus)
 
 ## TLS
 
