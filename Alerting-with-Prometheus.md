@@ -34,6 +34,14 @@ rule_files:
   - "rules.yml"
 ```
 
+You can reload a prometheus configuration by sending a HTTP POST request to the /-/reload endpoint (when the --web.enable-lifecycle flag is enabled). 
+
+```
+curl -i -XPOST localhost:9090/-/reload
+```
+
+Access the web UI(`localhost:9090`) and confirm the alert rules are set.
+
 ![image](https://github.com/toge510/homelab/assets/38236031/27c909cd-cf40-4344-b12a-8e5d7917de19)
 
 ![image](https://github.com/toge510/homelab/assets/38236031/eb66b6e6-732a-4464-ab26-a1385c49d9c5)
