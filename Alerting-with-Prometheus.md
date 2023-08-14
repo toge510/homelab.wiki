@@ -1,0 +1,44 @@
+Alerting with Prometheus is separated into two parts. Alerting rules in Prometheus servers send alerts to an Alertmanager. The [Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/) then manages those alerts, including silencing, inhibition, aggregation and sending out notifications via methods such as email, on-call notification systems, and chat platforms.
+
+```mermaid
+flowchart LR;
+  A[Prometheus] -->|Alerts| C[Alertmanager];
+  C -->|Notifications| D[Email,Slack,etc.];
+```
+
+I'd like to share the steps to setting up alerting and notifications with an example.
+
+## Create [alerting rules](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/) in Prometheus
+
+Create the alerting rule as shown below in `rules.yml`
+
+```
+groups:
+- name: example
+  rules:
+  - alert: light_off
+    expr: light_up == 0
+    for: 30s
+    labels:
+      severity: page
+    annotations:
+      summary: "Instance {{ $labels.instance }} light off"
+      description: "{{ $labels.instance }} of job {{ $labels.job }} light has been off for more than 30 seconds."
+```
+
+and set rules file in prometheus config file(`prometheus.yaml`).
+
+```
+# Load rules once and periodically evaluate them according to the global 'evaluation_interval'.
+rule_files:
+  - "rules.yml"
+```
+
+![image](https://github.com/toge510/homelab/assets/38236031/27c909cd-cf40-4344-b12a-8e5d7917de19)
+
+![image](https://github.com/toge510/homelab/assets/38236031/eb66b6e6-732a-4464-ab26-a1385c49d9c5)
+
+
+## [Configure Prometheus](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#alertmanager_config) to talk to the Alertmanager
+
+## Setup and [configure](https://prometheus.io/docs/alerting/latest/configuration/) the Alertmanager
