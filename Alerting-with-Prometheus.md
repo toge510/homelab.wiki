@@ -8,6 +8,10 @@ flowchart LR;
 
 I'd like to share the steps to setting up alerting and notifications with an example.
 
+* [Create alerting rules in Prometheus](#create-alerting-rules-in-prometheus)
+* [Configure Prometheus to talk to the Alertmanager](#configure-prometheus-to-talk-to-the-alertmanager)
+* [Setup and configure the Alertmanager](#setup-and-configure-the-alertmanager)
+
 <br></br>
 
 ## Create [alerting rules](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/) in Prometheus
