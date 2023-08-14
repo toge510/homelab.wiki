@@ -87,6 +87,8 @@ Update `alertmanager.yml`.
 
 ### Slack alerts
 
+Use **Incoming Webhooks** that are a simple way to post messages from apps into Slack. Creating an Incoming Webhook gives you a unique URL to which you send a JSON payload with the message text and some options.
+
 ```
 global:
   resolve_timeout: 1m
