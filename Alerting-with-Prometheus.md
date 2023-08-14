@@ -129,6 +129,8 @@ receivers:
 
 ![image](https://github.com/toge510/homelab/assets/38236031/eeaca5a9-70e1-4422-873a-55c3e006079a)
 
+<br></br>
+
 ## _References_
 
 * [Step-by-step guide to setting up Prometheus Alertmanager with Slack, PagerDuty, and Gmail](https://grafana.com/blog/2020/02/25/step-by-step-guide-to-setting-up-prometheus-alertmanager-with-slack-pagerduty-and-gmail/)
