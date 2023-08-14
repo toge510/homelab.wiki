@@ -102,7 +102,7 @@ receivers:
     send_resolved: true
 ```
 
-<img width="519" alt="image" src="https://github.com/toge510/homelab/assets/38236031/e23e9904-de5d-45d1-98b5-a98495cd207b">
+<img width="628" alt="image" src="https://github.com/toge510/homelab/assets/38236031/d4fa0212-44a1-4cff-ac73-c869b7cb1ba7">
 
 ### Gmail alerts
 
@@ -125,7 +125,7 @@ receivers:
     send_resolved: true
 ```
 
-![image](https://github.com/toge510/homelab/assets/38236031/dcedd656-2bf0-4e54-b145-a2fd03c26686)
+![image](https://github.com/toge510/homelab/assets/38236031/eeaca5a9-70e1-4422-873a-55c3e006079a)
 
 ## _References_
 
