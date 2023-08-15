@@ -1,3 +1,24 @@
-https://medium.com/@charled.breteche/kind-fix-missing-prometheus-operator-targets-1a1ff5d8c8ad
+## Install helm chart
 
-![image](https://github.com/toge510/homelab/assets/38236031/4e657329-9fec-4461-8f58-1d670355f64f)
+```
+helm install prometheus prometheus-community/kube-prometheus-stack
+```
+
+## Trouble shooting: some targets are down
+
+You may find that the following targets are down.
+
+* serviceMonitor/default/prometheus-kube-prometheus-kube-controller-manager/0 (0/1 up)
+* serviceMonitor/default/prometheus-kube-prometheus-kube-etcd/0 (0/1 up)
+* serviceMonitor/default/prometheus-kube-prometheus-kube-proxy/0 (0/2 up)
+* serviceMonitor/default/prometheus-kube-prometheus-kube-scheduler/0 (0/1 up)
+
+<div align="center">
+<img src="https://github.com/toge510/homelab/assets/38236031/4e657329-9fec-4461-8f58-1d670355f64f" width=460>
+</div>
+
+
+## _References_
+
+* [kube-prometheus-stack](https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack)
+* [Kind — fix missing Prometheus Operator targets](https://medium.com/@charled.breteche/kind-fix-missing-prometheus-operator-targets-1a1ff5d8c8ad)
