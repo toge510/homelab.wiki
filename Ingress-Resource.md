@@ -57,7 +57,7 @@ graph LR;
 
 An Ingress may be configured to give Services externally-reachable URLs, load balance traffic, terminate SSL / TLS, and offer name-based virtual hosting.
 
-**With metalLB ([wiki link](https://github.com/toge510/homelab/wiki/MetalLB)), we can deploy a service and make it accessible outside of the cluster. However, It needs one IP address per one service. it can't make every service accessible from a single IP address. To achieve this, we use Ingress.**
+**With metalLB ([wiki link](https://github.com/toge510/homelab/wiki/MetalLB)), you can deploy a service and make it accessible outside of the cluster. However, metalLB needs one IP address per one service (it can't make every service accessible from a single IP address). To make very service accessible from a single IP address, you use Ingress.**
 
 ## Ingress Controller
 
