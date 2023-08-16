@@ -19,6 +19,10 @@ You may find that the following targets are down.
 
 * https://fabianlee.org/2022/07/08/prometheus-installing-kube-prometheus-stack-on-a-kubeadm-cluster/
 * https://github.com/prometheus-community/helm-charts/issues/204#issuecomment-788065305
+* https://stackoverflow.com/questions/65901186/kube-prometheus-stack-issue-scraping-metrics/66276144#66276144
+* https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/
+* https://prometheus-operator.dev/docs/kube/kube-prometheus-on-kubeadm/
+* https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-reconfigure/
 
 ## _References_
 
