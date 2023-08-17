@@ -82,6 +82,25 @@ master_ip=192.168.11.10
 sudo sed -i "s#--listen-metrics-urls=.*#--listen-metrics-urls=http://127.0.0.1:2381,http://$master_ip:2381#" /etc/kubernetes/manifests/etcd.yaml
 ```
 
+### Verification
+
+You can verify the following targets are up on Prometheus UI.
+
+<div align="center">
+<img src="https://github.com/toge510/homelab/assets/38236031/ea7b56f3-f7c0-42f1-8b04-c2236db09fa4" width=640>
+</div>
+
+Each component is listening on ip address other than localhost.
+
+```
+vagrant@master:~$ sudo lsof -i:10257,10259,10249,2381 | grep -i listen
+kube-prox 4120716 root    9u  IPv6 172613403      0t0  TCP *:10249 (LISTEN)
+kube-cont 4124522 root    3u  IPv6 172631470      0t0  TCP *:10257 (LISTEN)
+kube-sche 4124717 root    3u  IPv6 172630731      0t0  TCP *:10259 (LISTEN)
+etcd      4125167 root   14u  IPv4 172634245      0t0  TCP localhost:2381 (LISTEN)
+etcd      4125167 root   15u  IPv4 172634246      0t0  TCP master:2381 (LISTEN)
+```
+
 ## _References_
 
 * [kube-prometheus-stack](https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack)
