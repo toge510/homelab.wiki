@@ -3,6 +3,7 @@
 * [Create a cluster on Virtualbox with kubeadm](https://github.com/toge510/homelab/wiki/Create-a-cluster-on-Virtualbox-with-kubeadm)
 * [MetalLB](https://github.com/toge510/homelab/wiki/MetalLB)
 * [Ingress Resource](https://github.com/toge510/homelab/wiki/Ingress-Resource)
+* [Installs kube‐prometheus stack](https://github.com/toge510/homelab/wiki/Installs-kube%E2%80%90prometheus-stack)
 
 ## Applications
 
