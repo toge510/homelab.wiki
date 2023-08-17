@@ -1,12 +1,12 @@
 ## Install helm chart
 
 ```
-helm install prometheus prometheus-community/kube-prometheus-stack
+helm install prometheus prometheus-community/kube-prometheus-stack --namespace monitoring --create-namespace
 ```
 
 ## Trouble shooting: some targets are down
 
-You may find that the following targets are down.
+You would find that the following targets are down on the Prometheus UI.
 
 * serviceMonitor/default/prometheus-kube-prometheus-kube-controller-manager/0 (0/1 up)
 * serviceMonitor/default/prometheus-kube-prometheus-kube-etcd/0 (0/1 up)
