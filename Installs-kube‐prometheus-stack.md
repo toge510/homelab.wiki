@@ -104,4 +104,5 @@ etcd      4125167 root   15u  IPv4 172634246      0t0  TCP master:2381 (LISTEN)
 ## _References_
 
 * [kube-prometheus-stack](https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack)
+* [Prometheus: installing kube-prometheus-stack on a kubeadm cluster](https://fabianlee.org/2022/07/08/prometheus-installing-kube-prometheus-stack-on-a-kubeadm-cluster/)
 * [Kind — fix missing Prometheus Operator targets](https://medium.com/@charled.breteche/kind-fix-missing-prometheus-operator-targets-1a1ff5d8c8ad)
