@@ -12,20 +12,16 @@ Operators are software extensions to Kubernetes that make use of [custom resourc
 
 ## Kubernetes API
 
-The API server exposes an HTTP API that lets end users, different parts of your cluster, and external components communicate with one another.
-
-The Kubernetes API lets you query and manipulate the state of API objects in Kubernetes (for example: Pods, Namespaces, ConfigMaps, and Events).
-
-Most operations can be performed through the [kubectl](https://kubernetes.io/docs/reference/kubectl/) command-line interface or other command-line tools, such as [kubeadm](https://kubernetes.io/docs/reference/setup-tools/kubeadm/), which in turn use the API. However, you can also access the API directly using REST calls.
+The API server exposes an HTTP API that lets end users, different parts of your cluster, and external components communicate with one another. The Kubernetes API lets you query and manipulate the state of API objects in Kubernetes (for example: Pods, Namespaces, ConfigMaps, and Events). Most operations can be performed through the `kubectl` command-line interface, which in turn use the API. However, you can also access the API directly using REST calls.
 
 You can also access collections of resources (for example: listing all Nodes). The following paths are used to retrieve collections and resources:
 
-* Cluster-scoped resources: (ex. `GET /apis/GROUP/VERSION/RESOURCETYPE/NAME`)
-* Namespace-scoped resources: (ex. `GET /apis/GROUP/VERSION/namespaces/NAMESPACE/RESOURCETYPE/NAME`)
+* Cluster-scoped resources (ex. `GET /apis/GROUP/VERSION/RESOURCETYPE/NAME`)
+* Namespace-scoped resources (ex. `GET /apis/GROUP/VERSION/namespaces/NAMESPACE/RESOURCETYPE/NAME`)
 
-[API groups](https://git.k8s.io/design-proposals-archive/api-machinery/api-group.md) make it easier to extend the Kubernetes API. The API group is specified in a REST path and in the apiVersion field of a serialized object.
+API groups make it easier to extend the Kubernetes API. The API group is specified in a REST path and in the apiVersion field of a serialized object.
 
-Ex)
+EXs)
 
 ```
 😎 $ kubectl -n monitoring get clusterrole -v 7
@@ -46,5 +42,6 @@ I0819 15:28:53.148851  806386 round_trippers.go:473]     User-Agent: kubectl/v1.
 I0819 15:28:53.159762  806386 round_trippers.go:574] Response Status: 200 OK in 10 milliseconds
 ```
 
+* [The Kubernetes API](https://kubernetes.io/docs/concepts/overview/kubernetes-api/)
 * [Kubernetes API Concepts](https://kubernetes.io/docs/reference/using-api/api-concepts/)
-* [API Overview](https://kubernetes.io/docs/reference/using-api/)
+* [Working with Kubernetes API](https://iximiuz.com/en/series/working-with-kubernetes-api/)
