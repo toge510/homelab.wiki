@@ -17,10 +17,5 @@ Controllers are infinite loops that watch the actual and the desired states of y
 Custom controllers can work with any kind of resource, but they are especially effective when combined with custom resources.
 
 * [Custom Resources](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/)
-
-## 
-
-
-
-
-
+* [Exploring Kubernetes Operator Pattern](https://iximiuz.com/en/posts/kubernetes-operator-pattern/)
+* [Kubernetes Operators: what are they? Some examples](https://www.cncf.io/blog/2022/06/15/kubernetes-operators-what-are-they-some-examples/)
