@@ -4,6 +4,7 @@
 * [MetalLB](https://github.com/toge510/homelab/wiki/MetalLB)
 * [Ingress Resource](https://github.com/toge510/homelab/wiki/Ingress-Resource)
 * [Installs kube‐prometheus stack](https://github.com/toge510/homelab/wiki/Installs-kube%E2%80%90prometheus-stack)
+* [Kubernetes API](https://github.com/toge510/homelab/wiki/Kubernetes-API)
 
 ## Applications
 
