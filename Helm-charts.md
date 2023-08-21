@@ -5,3 +5,15 @@
 * charts.yaml
 * structure
 
+```
+helm search hub <chartname>
+```
+```
+helm repo add https://charts.bitnami.com/bitnami
+```
+```
+helm repo list
+```
+```
+helm search repo wordpress
+```
