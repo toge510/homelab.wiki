@@ -53,3 +53,6 @@ Delete the test resources:
 $ kubectl delete -f https://raw.githubusercontent.com/kubernetes-sigs/nfs-subdir-external-provisioner/master/deploy/test-claim.yaml -f https://raw.githubusercontent.com/kubernetes-sigs/nfs-subdir-external-provisioner/master/deploy/test-pod.yaml
 ```
 
+## _References_
+
+* [NFS storageclass](https://kubernetes.io/docs/concepts/storage/storage-classes/#nfs)
