@@ -6,6 +6,7 @@
 * [Installs kube‐prometheus stack](https://github.com/toge510/homelab/wiki/Installs-kube%E2%80%90prometheus-stack)
 * [Kubernetes API](https://github.com/toge510/homelab/wiki/Kubernetes-API)
 * [Kubernetes Operator](https://github.com/toge510/homelab/wiki/Kubernetes-Operator)
+* [NFS subdir external provisioner](https://github.com/toge510/homelab/wiki/NFS-subdir-external-provisioner)
 
 ## Applications
 
