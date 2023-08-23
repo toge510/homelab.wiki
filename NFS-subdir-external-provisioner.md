@@ -99,3 +99,4 @@ $ kubectl delete -f https://raw.githubusercontent.com/kubernetes-sigs/nfs-subdir
 ## _References_
 
 * [NFS storageclass](https://kubernetes.io/docs/concepts/storage/storage-classes/#nfs)
+* [Kubernetes Bare-Metal Dynamic Storage Allocation](https://geoffreymahugu.medium.com/kubernetes-bare-metal-dynamic-storage-allocation-e5311ac45909)
