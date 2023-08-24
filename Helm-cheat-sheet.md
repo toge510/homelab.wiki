@@ -81,3 +81,7 @@ Example:
 ```
 helm show values ingress-nginx/ingress-nginx --version 3.36.0
 ```
+
+## References
+
+* [helm Commands](https://helm.sh/docs/helm/)
