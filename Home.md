@@ -7,6 +7,7 @@
 * [Kubernetes API](https://github.com/toge510/homelab/wiki/Kubernetes-API)
 * [Kubernetes Operator](https://github.com/toge510/homelab/wiki/Kubernetes-Operator)
 * [NFS subdir external provisioner](https://github.com/toge510/homelab/wiki/NFS-subdir-external-provisioner)
+* [Helm cheat sheet](https://github.com/toge510/homelab/wiki/Helm-cheat-sheet)
 
 ## Applications
 
