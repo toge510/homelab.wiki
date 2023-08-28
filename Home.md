@@ -33,6 +33,7 @@
 * [PAM ‐ Pluggable Authentication Modules for Linux](https://github.com/toge510/homelab/wiki/PAM-%E2%80%90-Pluggable-Authentication-Modules-for-Linux)
 * [iptables memo](https://github.com/toge510/homelab/wiki/iptables-memo)
 * [Set‐up an NFS server](https://github.com/toge510/homelab/wiki/Set%E2%80%90up-an-NFS-server)
+* [X11Forwarding](https://github.com/toge510/homelab/wiki/X11Forwarding)
 
 ## Others
 
