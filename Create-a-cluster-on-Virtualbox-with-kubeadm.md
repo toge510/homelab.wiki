@@ -6,10 +6,11 @@
 
 ### Architecture
 
-| Node | Hostname | IP Address | CPUs | RAM(GB) | OS |
+| Node | Hostname | IP Address | CPUs | RAM(GB) |
 | ------ | ------ | ------ | ------ | ------ | ------ |
-|    Master    |   master     |   192.168.11.10     |   4     |   4     |    Ubuntu 22.04.2 LTS    |
-|   Worker     |   worker      |   192.168.11.11     |   4     |   4     |   Ubuntu 22.04.2 LTS     |
+|    Master    |   master     |   192.168.11.10     |   4     |   4     |
+|   Worker     |   worker      |   192.168.11.11     |   4     |   4     |
+|   Worker     |   worker2      |   192.168.11.12     |   2     |   2     |
 
 I followed the below steps.
 
