@@ -7,7 +7,7 @@
 ### Architecture
 
 | Node | Hostname | IP Address | CPUs | RAM(GB) |
-| ------ | ------ | ------ | ------ | ------ | ------ |
+| ------ | ------ | ------ | ------ | ------ |
 |    Master    |   master     |   192.168.11.10     |   4     |   4     |
 |   Worker     |   worker      |   192.168.11.11     |   4     |   4     |
 |   Worker     |   worker2      |   192.168.11.12     |   2     |   2     |
