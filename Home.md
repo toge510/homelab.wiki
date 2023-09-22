@@ -35,6 +35,10 @@
 * [Set‐up an NFS server](https://github.com/toge510/homelab/wiki/Set%E2%80%90up-an-NFS-server)
 * [X11Forwarding](https://github.com/toge510/homelab/wiki/X11Forwarding)
 
+## Red Hat
+
+* [Set‐up RHEL on BMAX miniPC](https://github.com/toge510/homelab/wiki/Set%E2%80%90up-RHEL-on-BMAX-miniPC)
+
 ## Others
 
 * [Multipass memo](https://github.com/toge510/homelab/wiki/Multipass-memo)
