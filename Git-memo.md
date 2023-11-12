@@ -40,3 +40,5 @@ git config --global --edit
 * Register ssh public key
 * check the current repo url with `git remote -v`
 * set repo url with `git remote set-url origin git@github.com:toge510/aws.git`
+
+## [Managing your personal access tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
