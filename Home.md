@@ -39,6 +39,11 @@
 
 * [Set‐up RHEL on BMAX miniPC](https://github.com/toge510/homelab/wiki/Set%E2%80%90up-RHEL-on-BMAX-miniPC)
 
+## Mail
+
+* [Email server architecture](https://github.com/toge510/homelab/wiki/Email-server-architecture)
+* [【Handson】Creating simple email server](https://github.com/toge510/homelab/wiki/%E3%80%90Handson%E3%80%91Creating-simple-email-server)
+
 ## Others
 
 * [Multipass memo](https://github.com/toge510/homelab/wiki/Multipass-memo)
