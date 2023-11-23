@@ -6,9 +6,9 @@
 
 ### プロトコル
 
-* Simple Mail Transfer Protocol (SMTP): E-メールを送信するためのインターネット標準プロトコル。
-* Post Office Protocol (POP): E-メールを取得するためのインターネット標準プロトコル。
-* Internet Message Access Protocol　(IMAP): E-メールを取得するためのインターネット標準プロトコル。
+* Simple Mail Transfer Protocol (SMTP): メールを送信するためのインターネット標準プロトコル。
+* Post Office Protocol (POP): メールを取得するためのインターネット標準プロトコル。
+* Internet Message Access Protocol　(IMAP): メールを取得するためのインターネット標準プロトコル。
 
 ### 各コンポーネント
 
