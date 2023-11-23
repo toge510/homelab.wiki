@@ -43,6 +43,7 @@
 
 * [Email server architecture](https://github.com/toge510/homelab/wiki/Email-server-architecture)
 * [【Handson】Creating simple email server](https://github.com/toge510/homelab/wiki/%E3%80%90Handson%E3%80%91Creating-simple-email-server)
+* [Test with web hosting email account](https://github.com/toge510/homelab/wiki/Test-with-web-hosting-email-account)
 
 ## Others
 
