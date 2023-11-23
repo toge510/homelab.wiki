@@ -1,6 +1,4 @@
-
-![image](https://github.com/toge510/homelab/assets/38236031/707c61e3-f58b-429a-8315-cb0c53aef413)
-
+![image](https://github.com/toge510/homelab/assets/38236031/16c1bd02-22cd-4ab0-8d41-bef5a1761806)
 
 ## 準備
 
