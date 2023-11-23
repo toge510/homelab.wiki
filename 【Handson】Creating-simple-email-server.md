@@ -214,10 +214,10 @@ quit
 
 ## メーラ ThunderBirdの設定
 
-| header | header | header |
-| ------ | ------ | ------ |
-|    <img src="https://github.com/toge510/homelab/assets/38236031/80c1aa6b-c091-4830-9e2d-675177923ffc" width=400>    |    <img src="https://github.com/toge510/homelab/assets/38236031/fe5d525c-9809-4141-8407-464fcd66e193" width=400>    |    <img src="https://github.com/toge510/homelab/assets/38236031/5dc0977b-658f-4a9c-acdb-43a6bc4f232a" width=400>    |
-|    <img src="https://github.com/toge510/homelab/assets/38236031/96a61089-c04e-469a-ac9f-08f04e5c42cf" width=400>    |    <img src="https://github.com/toge510/homelab/assets/38236031/b8698875-1f00-443d-8748-c773b88956fc" width=400>    |    <img src="https://github.com/toge510/homelab/assets/38236031/7d727fd8-2196-4c14-ac43-e6a2aa784c21" width=400>    |
+|- |- |
+| ------ | ------ |
+|    1<img src="https://github.com/toge510/homelab/assets/38236031/80c1aa6b-c091-4830-9e2d-675177923ffc" width=400>   |    2<img src="https://github.com/toge510/homelab/assets/38236031/5dc0977b-658f-4a9c-acdb-43a6bc4f232a" width=400>    |
+|    3<img src="https://github.com/toge510/homelab/assets/38236031/96a61089-c04e-469a-ac9f-08f04e5c42cf" width=400>    |   4<img src="https://github.com/toge510/homelab/assets/38236031/7d727fd8-2196-4c14-ac43-e6a2aa784c21" width=400>    |
 
 ## 参考
 
