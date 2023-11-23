@@ -1,8 +1,5 @@
 * 個人ブログのため、レンタルサーバーxserverを借りている。
 * Xserverメールアカウントを使用して、メールを送受信してみる。
-* 
-
-
 
 ## メールソフト ThunderBirdを使用する場合
 
@@ -51,13 +48,11 @@ openssl s_client -connect h8888.xserver.jp:465
 ```
 以下のようなログが表示される。
 
-ています。以下に、ログの各部分を詳細に説明します。
-
 * 接続の確立（CONNECTED）:  
 
   `CONNECTED(00000003)`
   
-  OpenSSLがSMTPサーバー（sv2208.xserver.jp）のポート465に接続しました。
+  OpenSSLがSMTPサーバー（sv2208.xserver.jp）のポート465に接続。
 
 * 証明書の検証:
   
