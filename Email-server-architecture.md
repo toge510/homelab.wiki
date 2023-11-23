@@ -201,3 +201,62 @@ Date: Thu, 23 Nov 2023 05:46:01 +0000 (UTC)
 
 1 to 2
 ```
+
+既読、new,cur
+
+## Log
+
+`/var/log/maillog`
+
+## dovecot
+
+`/etc/dovecot/dovecot.conf`
+
+```
+protocols = imap pop3
+listen = *, ::
+```
+
+`/etc/dovecot/conf.d/10-mail.conf`
+
+```
+mail_location = maildir:~/Maildir
+```
+
+`/etc/dovecot/conf.d/10-auth.conf `
+
+```
+/etc/dovecot/conf.d/10-auth.conf 
+```
+
+` /etc/dovecot/conf.d/10-ssl.conf`
+
+```
+ssl = no
+```
+
+`systemctl restart dovecot.service`
+
+```
+[user2@dev2 ~]$ telnet localhost 110
+Trying ::1...
+Connected to localhost.
+Escape character is '^]'.
++OK Dovecot ready.
+user user2
++OK
+pass user2
++OK Logged in.
+list
++OK 5 messages:
+1 393
+2 616
+3 749
+4 621
+5 611
+.
+quit
+```
+
+
+**example.comが存在するため、そのドメインを/etc/hostsの前にDNSに探しにいったっぽい。。。よくわからない**
