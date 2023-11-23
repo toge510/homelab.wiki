@@ -224,4 +224,12 @@ quit
 
 ![image](https://github.com/toge510/homelab/assets/38236031/7d727fd8-2196-4c14-ac43-e6a2aa784c21)
 
-**example.comが存在するため、そのドメインを/etc/hostsの前にDNSに探しにいったっぽい。。。よくわからない**
+## 参考
+
+* [SMTPサーバとPOPサーバの実験を交えた詳解](https://qiita.com/d-ebi/items/0809dd1aaed763b7eb66)
+* [【LPIC 202】メールサーバを構築して実際にメールの送受信を行ってみよう](https://www.youtube.com/watch?v=6us7_zWad58&t=3400s&ab_channel=%E3%80%90%E5%85%AC%E5%BC%8F%E3%80%91LinuxProfessionalInstitute%E6%97%A5%E6%9C%AC%E6%94%AF%E9%83%A8LPI)
+* [メールサーバー](https://zenn.dev/uchidaryo/books/ubuntu-2204-server-book/viewer/postfix-dovecot)
+
+## メモ
+
+* example.comが存在するため、そのドメインを/etc/hostsの前にDNSに探しにいったっぽい。。。よくわからない
