@@ -1,4 +1,4 @@
-![image](https://github.com/toge510/homelab/assets/38236031/16c1bd02-22cd-4ab0-8d41-bef5a1761806)
+![Untitled-2023-07-29-1354](https://github.com/toge510/homelab/assets/38236031/0bf626c2-bf47-42ed-a69c-b026aa413241)
 
 ## 準備
 
