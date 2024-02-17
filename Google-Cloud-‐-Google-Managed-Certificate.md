@@ -224,9 +224,48 @@ sanDnsnames:
 - toge510test.site
 ```
 
-### 証明書をロードバランサにデプロイする
+![image](https://github.com/toge510/homelab/assets/38236031/e544bc80-c486-461a-8d28-9055013598dd)
 
-証明書マップを使用して証明書をデプロイする
+## 証明書をロードバランサにデプロイする
 
+### 証明書マップを使用して証明書をデプロイする
 
+CertificateMap を作成する
+
+```
+gcloud certificate-manager maps create toge510test-site-certmap
+```
+```
+Waiting for 'operation-1708177863925-6119426cae0e6-a146842a-1353952e' to complete...done.                                                                                                                                                       
+Created certificate map [toge510test-site-certmap].
+```
+
+証明書マップエントリを作成する
+
+```
+gcloud certificate-manager maps entries create toge510test-site-cert-map-entry \
+   --map="toge510test-site-certmap" \
+   --certificates="wildcard-toge510test-site" \
+   --hostname="dev.toge510test.site"
+```
+```
+Waiting for 'operation-1708178186016-6119439fd9665-ebd0bef9-f7c19718' to complete...done.                                                                                                                                                       
+Created certificate map entry [toge510test-site-cert-map-entry]
+```
+
+証明書マップエントリが有効であることを確認する
+
+```
+gcloud certificate-manager maps entries describe toge510test-site-cert-map-entry \
+    --map="toge510test-site-certmap"
+```
+```
+certificates:
+- projects/329057445976/locations/global/certificates/wildcard-toge510test-site
+createTime: '2024-02-17T13:56:26.127609647Z'
+hostname: dev.toge510test.site
+name: projects/dev-414608/locations/global/certificateMaps/toge510test-site-certmap/certificateMapEntries/toge510test-site-cert-map-entry
+state: ACTIVE
+updateTime: '2024-02-17T13:56:26.813758267Z'
+```
 
