@@ -1,3 +1,5 @@
+https://cloud.google.com/certificate-manager/docs/deploy-google-managed-dns-auth?hl=ja
+
 toge510test.site
 
 ![image](https://github.com/toge510/homelab/assets/38236031/d64360bb-ae23-4444-a823-be4a6f082eaf)
@@ -269,3 +271,10 @@ state: ACTIVE
 updateTime: '2024-02-17T13:56:26.813758267Z'
 ```
 
+証明書マップをターゲット プロキシに添付する
+
+証明書の状態を表示する
+
+```
+gcloud certificate-manager certificates describe wildcard-toge510test-site
+```
