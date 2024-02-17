@@ -1,4 +1,6 @@
-https://cloud.google.com/certificate-manager/docs/deploy-google-managed-dns-auth?hl=ja
+* https://cloud.google.com/certificate-manager/docs/deploy-google-managed-dns-auth?hl=ja
+* https://belonginc.dev/members/ttyfky/posts/leverage-certificate-manager-in-cloud-run
+* https://blog.g-gen.co.jp/entry/google-managed-cert-with-dns-auth
 
 toge510test.site
 
