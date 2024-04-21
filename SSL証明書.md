@@ -73,4 +73,4 @@ Webサーバに、中間証明書と、サーバ証明書をインストール�
 
 ![image](https://github.com/toge510/homelab/assets/38236031/b194180e-6d24-475b-9db6-c7a0d68c0b86)
 
-
+<img width="501" alt="image" src="https://github.com/toge510/homelab/assets/38236031/92b4df04-5acd-48ab-a44b-e33aac34d5c0">
