@@ -304,3 +304,22 @@ utun6: flags=8051<UP,POINTOPOINT,RUNNING,MULTICAST> mtu 1500
 	inet 10.10.0.34 --> 10.10.0.34 netmask 0xffffffe0
 ```
 
+ping EC2
+
+```
+ping 192.168.0.54 -c 4
+```
+```
+PING 192.168.0.54 (192.168.0.54): 56 data bytes
+64 bytes from 192.168.0.54: icmp_seq=0 ttl=254 time=15.046 ms
+64 bytes from 192.168.0.54: icmp_seq=1 ttl=254 time=12.099 ms
+64 bytes from 192.168.0.54: icmp_seq=2 ttl=254 time=10.620 ms
+64 bytes from 192.168.0.54: icmp_seq=3 ttl=254 time=20.456 ms
+
+--- 192.168.0.54 ping statistics ---
+4 packets transmitted, 4 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 10.620/14.555/20.456/3.761 ms
+```
+
+Can't access internet from my laptop with VPN client !!!
+
