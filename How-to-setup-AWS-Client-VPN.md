@@ -75,11 +75,11 @@ Build-ca completed successfully.
 Generate the server certificate and key
 
 ```
-./easyrsa build-server-full server nopass
+./easyrsa --san=DNS:server build-server-full server nopass
 ```
 ```
-..+......................+...........+..........+..+...+....+.....+......+.......+...............+...+...+.....+......+.+...+..+...+....+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*.+.......+......+........+.........+......+.+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*..+......+..+...+......+.+............+.....+......+....+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-..+...+...........+.+..+.+..+.........+.........+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*...+...+......+.....+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*.+......+...+..+......................+...+..................+..+.........+...+...+...+.+......+..+......+....+...+...+.....+..........+.....+.......+........+.+...+...+.....+...+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+......+..+.+..+................+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*.+......+.........+......+...........+...+.+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*..+...+.+.....+......+....+......+...+.....+............+....+...+.....+.+..............+...+....+...+...+..+.+.....+..........+......+.....+.........+.+...+..+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+....+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*.+.....+.......+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*..+.....+......+......+...............+...+....+.....+...+...+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 -----
 
 Notice
@@ -99,15 +99,18 @@ You are about to sign the following certificate:
 subject=
     commonName                = server
 
+            X509v3 Subject Alternative Name:
+                DNS:server
+
 Type the word 'yes' to continue, or any other input to abort.
   Confirm requested details: yes
 
-Using configuration from /home/goto/easy-rsa/easyrsa3/pki/2898edf9/temp.6.1
+Using configuration from /home/goto/easy-rsa/easyrsa3/pki/f884fd3d/temp.7.1
 Check that the request matches the signature
 Signature ok
 The Subject's Distinguished Name is as follows
 commonName            :ASN.1 12:'server'
-Certificate is to be certified until Apr 18 09:21:04 2027 GMT (825 days)
+Certificate is to be certified until Apr 18 09:35:49 2027 GMT (825 days)
 
 Write out database with 1 new entries
 Data Base Updated
@@ -203,7 +206,7 @@ aws acm import-certificate --certificate fileb://server.crt --private-key fileb:
 ```
 ```
 {
-    "CertificateArn": "arn:aws:acm:ap-northeast-1:624838222411:certificate/27b5b73e-6584-4b23-942f-e0d31d2d4800"
+    "CertificateArn": "arn:aws:acm:ap-northeast-1:624838222411:certificate/50ffd3d8-79c0-4268-90cf-e410eed1e5e5"
 }
 ```
 ```
@@ -211,7 +214,7 @@ aws acm import-certificate --certificate fileb://client1.domain.tld.crt --privat
 ```
 ```
 {
-    "CertificateArn": "arn:aws:acm:ap-northeast-1:624838222411:certificate/bfd61c36-53a5-455c-ae03-b9f13e445b9a"
+    "CertificateArn": "arn:aws:acm:ap-northeast-1:624838222411:certificate/971acb25-5779-4d93-9042-9043e6061d37"
 }
 ```
 
