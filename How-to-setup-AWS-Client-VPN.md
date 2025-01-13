@@ -205,3 +205,13 @@ aws acm import-certificate --certificate fileb://client1.domain.tld.crt --privat
     "CertificateArn": "arn:aws:acm:ap-northeast-1:624838222411:certificate/66dc5b4a-cb6c-4f32-92e6-69f2a4b6809c"
 }
 ```
+
+![image](https://github.com/user-attachments/assets/724790e1-c880-4b0a-b4ac-edd0f13936b7)
+
+## 2. Setup VPC
+
+### Create VPC and 2 Subnets(private) and route tables
+
+### Create security group for VPN Target subnet
+
+### Launch application instance in Application subnet
