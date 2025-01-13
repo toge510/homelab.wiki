@@ -258,6 +258,23 @@ Launch application EC2 instance in "demo-app-1" subnet
 
 ## 3. Create AWS Client VPN Endpoint
 
+![image](https://github.com/user-attachments/assets/4b2f1b75-3ef4-4987-8b2f-ac9f2e0f654d)
+
 Provide name "demo-client-vpn-endpoint"
 
-Client IPv4 
+![image](https://github.com/user-attachments/assets/5db6e67f-1526-41d1-8093-3d52ed607a14)
+
+![image](https://github.com/user-attachments/assets/86d2d247-e4ca-4242-b49c-8699781d8e5b)
+
+Associate subnet 
+
+![image](https://github.com/user-attachments/assets/ed21361e-aadf-4b2d-9415-81460639898d)
+
+Authorize rule
+
+![image](https://github.com/user-attachments/assets/e7aae2ed-2675-4e57-9f8d-b34113606fcf)
+
+created automatically route table
+
+![image](https://github.com/user-attachments/assets/36f34b7c-5f48-4b32-a317-591e4474599f)
+
