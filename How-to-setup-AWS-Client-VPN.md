@@ -212,6 +212,20 @@ aws acm import-certificate --certificate fileb://client1.domain.tld.crt --privat
 
 ### Create VPC and 2 Subnets(private) and route tables
 
+Crate VPC (name=demo) with CIDR 192.168.0.0/16
+
+Create private subnet "demo-app-1" with CIDR 192.168.0.0/24
+
+Create corresponding route table "demo-app-rt" with just a local route & associate with subnet "demo-app-1"
+
+Create private subnet "demo-client-vpn-1" with 192.168.100.0/24 
+
+Create corresponding route table "demo-client-vpn-rt" with just a local route & associate with subnet "demo-client-vpn-1"
+
+Create security group "demo-client-vpn-sg"
+
+Launch application EC2 instance in "demo-app-1" subnet
+
 ### Create security group for VPN Target subnet
 
 ### Launch application instance in Application subnet
