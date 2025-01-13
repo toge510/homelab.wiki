@@ -214,18 +214,40 @@ aws acm import-certificate --certificate fileb://client1.domain.tld.crt --privat
 
 Crate VPC (name=demo) with CIDR 192.168.0.0/16
 
+![image](https://github.com/user-attachments/assets/68361fdd-b81b-45f3-a839-c3d7630ec03e)
+
 Create private subnet "demo-app-1" with CIDR 192.168.0.0/24
 
-Create corresponding route table "demo-app-rt" with just a local route & associate with subnet "demo-app-1"
+![image](https://github.com/user-attachments/assets/72bbd648-250f-4e0c-bdce-f08720bb436a)
+
+Create corresponding route table "demo-app" with just a local route & associate with subnet "demo-app-1"
+
+![image](https://github.com/user-attachments/assets/07048dde-560f-4c0e-84ef-0f17a0fdd258)
+
+![image](https://github.com/user-attachments/assets/25203b47-e22e-49e3-aba7-b28442a2b98a)
 
 Create private subnet "demo-client-vpn-1" with 192.168.100.0/24 
 
+![image](https://github.com/user-attachments/assets/881c8250-5959-4e60-94ff-a2f7a6040759)
+
 Create corresponding route table "demo-client-vpn-rt" with just a local route & associate with subnet "demo-client-vpn-1"
+
+![image](https://github.com/user-attachments/assets/3aedf386-93f2-44ab-a259-4770ddf8951d)
+
+![image](https://github.com/user-attachments/assets/82e2a36d-a4dc-4118-b7b0-50687cda01b2)
 
 Create security group "demo-client-vpn-sg"
 
+![image](https://github.com/user-attachments/assets/bb755493-558d-41b0-9c31-3fbc2d17fd4c)
+
 Launch application EC2 instance in "demo-app-1" subnet
 
-### Create security group for VPN Target subnet
+* DemoApp
+* SG: DemoAppSG
+    ![image](https://github.com/user-attachments/assets/d39218da-ad71-4556-8129-8ddbe0b5f4d5)
 
-### Launch application instance in Application subnet
+## 3. Create AWS Client VPN Endpoint
+
+Provide name "demo-client-vpn-endpoint"
+
+Client IPv4 
