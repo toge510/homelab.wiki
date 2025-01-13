@@ -278,3 +278,29 @@ created automatically route table
 
 ![image](https://github.com/user-attachments/assets/36f34b7c-5f48-4b32-a317-591e4474599f)
 
+![image](https://github.com/user-attachments/assets/285200a1-72fd-4754-a206-04d7ddd2eb32)
+
+add the following to config
+
+```
+cert '/Users/goto/Documents/clientvpn/client1.domain.tld.crt'
+key  '/Users/goto/Documents/clientvpn/client1.domain.tld.key'
+```
+
+install OpenVPN client
+
+https://aws.amazon.com/jp/vpn/client-vpn-download/
+
+<img width="680" alt="image" src="https://github.com/user-attachments/assets/b4966369-dff1-416b-acfd-7afe7bf3eba6" />
+
+<img width="574" alt="image" src="https://github.com/user-attachments/assets/49a3ed69-054e-485d-908f-7bde553477cd" />
+
+<img width="436" alt="image" src="https://github.com/user-attachments/assets/0e8f52e0-2c9a-459d-a3c0-9de5a9835ae7" />
+
+`ifconfig` on my mac book
+
+```
+utun6: flags=8051<UP,POINTOPOINT,RUNNING,MULTICAST> mtu 1500
+	inet 10.10.0.34 --> 10.10.0.34 netmask 0xffffffe0
+```
+
