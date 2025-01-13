@@ -114,3 +114,94 @@ Notice
 Certificate created at:
 * /home/goto/easy-rsa/easyrsa3/pki/issued/server.crt
 ```
+
+Generate the client certificate and key
+
+```
+./easyrsa build-client-full client1.domain.tld nopass
+```
+```
+.+...........+.+..+......+......+....+..+.......+...+.....+.........+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*.......+......+........+.......+..+......+.......+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*..+....+........+.......+...+......+......+...........+.......+........+...+......+.........+....+...+.....+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+.+.+........+......+....+...+.................+...+...+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*........+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*..+............+............+.....+......+....+..+......+.........+....+.........+.....+.+.........+........+...+....+..+.+..+.+............+.........+....................+.+.....+.......+..+.+.........+.........+.....+.......+........+.......+..+.+......+.....+.+.........+..............+.+..............+....+.....+.+.........+.....+......+.+......+...+..+...+....+..+...+......................+...+...............+......+.........+.....+...+....+...............+.........+.........+..+.........+......+.+..+...+...+...............+.+.........+.....+......+...+..........+..+....+.....+.........+...+.......+..+.+...+...........+...+...+...+.+.....+...+.............+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-----
+
+Notice
+------
+Private-Key and Public-Certificate-Request files created.
+Your files are:
+* req: /home/goto/easy-rsa/easyrsa3/pki/reqs/client1.domain.tld.req
+* key: /home/goto/easy-rsa/easyrsa3/pki/private/client1.domain.tld.key
+
+You are about to sign the following certificate:
+
+  Requested CN:     'client1.domain.tld'
+  Requested type:   'client'
+  Valid for:        '825' days
+
+
+subject=
+    commonName                = client1.domain.tld
+
+Type the word 'yes' to continue, or any other input to abort.
+  Confirm requested details: yes
+
+Using configuration from /home/goto/easy-rsa/easyrsa3/pki/130fa39b/temp.6.1
+Check that the request matches the signature
+Signature ok
+The Subject's Distinguished Name is as follows
+commonName            :ASN.1 12:'client1.domain.tld'
+Certificate is to be certified until Apr 18 07:01:30 2027 GMT (825 days)
+
+Write out database with 1 new entries
+Data Base Updated
+
+Notice
+------
+Inline file created:
+* /home/goto/easy-rsa/easyrsa3/pki/inline/private/client1.domain.tld.inline
+
+
+Notice
+------
+Certificate created at:
+* /home/goto/easy-rsa/easyrsa3/pki/issued/client1.domain.tld.crt
+```
+
+Copy server and client certificates and keys to one directory
+
+```
+mkdir ~/demo
+cp pki/ca.crt ~/demo/
+cp pki/issued/server.crt ~/demo
+cp pki/private/server.key ~/demo
+cp pki/issued/client1.domain.tld.crt ~/demo
+cp pki/private/client1.domain.tld.key ~/demo
+cd ~/demo
+ls -l
+```
+```
+-rw------- 1 goto goto 1196 Jan 13 16:05 ca.crt
+-rw------- 1 goto goto 4514 Jan 13 16:06 client1.domain.tld.crt
+-rw------- 1 goto goto 1704 Jan 13 16:06 client1.domain.tld.key
+-rw------- 1 goto goto 4499 Jan 13 16:09 server.crt
+-rw------- 1 goto goto 1704 Jan 13 16:06 server.key
+```
+
+### Upload the certificate and keys to ACM
+
+```
+aws acm import-certificate --certificate fileb://server.crt --private-key fileb://server.key --certificate-chain fileb://ca.crt --region ap-northeast-1
+```
+```
+{
+    "CertificateArn": "arn:aws:acm:ap-northeast-1:624838222411:certificate/15aa095d-ff1a-4679-96cd-ea833289381a"
+}
+```
+```
+aws acm import-certificate --certificate fileb://client1.domain.tld.crt --private-key fileb://client1.domain.tld.key --certificate-chain fileb://ca.crt --region ap-northeast-1
+```
+```
+{
+    "CertificateArn": "arn:aws:acm:ap-northeast-1:624838222411:certificate/66dc5b4a-cb6c-4f32-92e6-69f2a4b6809c"
+}
+```
