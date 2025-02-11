@@ -125,6 +125,11 @@
 
 * Local network prefixes(homelab):`192.168.1.0/24`
 
+![image](https://github.com/user-attachments/assets/859544e3-112b-478a-aa6a-5c3d9494dc09)
+
+![image](https://github.com/user-attachments/assets/e338913c-eb21-460c-87c8-c1a26a141586)
+
+
 ## Attach Virtual Private Gateway to VPC
 
 ```
@@ -136,6 +141,8 @@
       VpnGatewayId: !Ref MyVirtualPrivateGateway
 ```
 
+![image](https://github.com/user-attachments/assets/548a8d2c-6f1b-4372-925f-2eadd9f04639)
+
 ## Add static route to local network
 
 ```
@@ -146,3 +153,13 @@
       DestinationCidrBlock: 192.168.1.0/24
       VpnConnectionId: !Ref MyVPNConnection
 ```
+
+* Local network prefixes(homelab):`192.168.1.0/24`
+
+![image](https://github.com/user-attachments/assets/72bee6ca-e6dd-46b1-a0cf-285c3f3f6d32)
+
+## Set Site-to-Site VPN in UDR
+
+![image](https://github.com/user-attachments/assets/e89fcd81-2903-4dd5-992f-128cd86da9c1)
+
+![image](https://github.com/user-attachments/assets/4727cf79-ff92-441c-a991-237f2c999ce0)
