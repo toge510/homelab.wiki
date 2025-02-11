@@ -125,3 +125,24 @@
 
 * Local network prefixes(homelab):`192.168.1.0/24`
 
+## Attach Virtual Private Gateway to VPC
+
+```
+  # VPC Gateway Attachment
+  MyVPCGatewayAttachment:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId: !ImportValue MyVPC
+      VpnGatewayId: !Ref MyVirtualPrivateGateway
+```
+
+## Add static route to local network
+
+```
+  # VPN Connection Route
+  MyVPNRoute:
+    Type: AWS::EC2::VPNConnectionRoute
+    Properties:
+      DestinationCidrBlock: 192.168.1.0/24
+      VpnConnectionId: !Ref MyVPNConnection
+```
