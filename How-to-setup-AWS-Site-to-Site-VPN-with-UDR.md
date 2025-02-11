@@ -160,6 +160,13 @@
 
 ## Set Site-to-Site VPN in UDR
 
-![image](https://github.com/user-attachments/assets/e89fcd81-2903-4dd5-992f-128cd86da9c1)
+![image](https://github.com/user-attachments/assets/8d65a4bf-c33c-466c-93d4-d20fcaafb27d)
 
 ![image](https://github.com/user-attachments/assets/4727cf79-ff92-441c-a991-237f2c999ce0)
+
+## References
+
+* https://mjasion.pl/posts/cloud/how-to-setup-aws-site-to-site-vpn-with-unifi-udm/
+* https://rewse.jp/blog/how-build-site-vpn-ubiquiti-unifi-udm-se-aws/
+* https://dev.classmethod.jp/articles/introduction-2024-aws-site-to-site-vpn/
+* https://www.ashisuto.co.jp/db_blog/article/aws-vpn.html
