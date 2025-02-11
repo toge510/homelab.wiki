@@ -10,7 +10,7 @@ Check ✅ SNMP Monitoring: Version 1/2C to allow datadog to poll UDR and gather 
 
 <img width="1060" alt="image" src="https://github.com/user-attachments/assets/584796e4-f130-4ef5-a274-5a89cad551a3" />
 
-## snmpwalk テスト
+## snmpwalk
 
 Execute the following snmpwalk command in homelab(192.168.1.3) belonging to the same network segment with UDR.
 
